@@ -1,9 +1,11 @@
 # DisplayCAL tips & tricks     
   
-DisplayCAL has a very good official documentation, but saving here fast tips & tricks.
+DisplayCAL provides [comprehensive official documentation](https://displaycal.net/SNAPSHOT_README.html#toc).  
+This page collects practical tips and tricks based on hands-on experience.
 
 > [!NOTE]
-> Everything regarding SpyderX below also applies to most of the Spyder family excluding hardware/firmware limitations (e.g. OLED and QD-OLED native support).
+> SpyderX-specific information below apply primarily to the SpyderX family.  
+> Other DataСolor Spyder instruments may differ.
 
 ## Table of contents
 
@@ -12,7 +14,7 @@ DisplayCAL has a very good official documentation, but saving here fast tips & t
 - [Calibration configuration](#calibration-configuration)
   - [Display & instrument tab](#display--instrument-tab)
     - [Mode and corrections](#mode-and-corrections)
-      - [DataColor SpyderX](#datacolor-spyderx)
+      - [Datacolor SpyderX](#datacolor-spyderx)
       - [X-Rite/Calibrite](#x-ritecalibrite)
     - [Other params explanation](#other-params-explanation)
   - [Calibration tab](#calibration-tab)
@@ -23,13 +25,13 @@ DisplayCAL has a very good official documentation, but saving here fast tips & t
 
 ## Download links  
 
-| Repo                          | State                   | Link                                         | Comment                                                                                                |
-| ----------------------------- | ----------------------- | -------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| official                      | outdated<br>but working | <https://displaycal.net/>                    | possible to use but need to manually download latest Argyll CMS and add Argyll binaries to system path |
-| python 3 project<sup>❤️</sup> | actively maintained     | <https://github.com/eoyilmaz/displaycal-py3> | best choice for Dec 2026                                                                              |
-| Argyll CMS                    | actively maintained     | <https://www.argyllcms.com/>                 | need to be downloaded manually sometimes                                                               |                                                             |
+|         Project         |           Status            |                                     Link                                     | Comment                                                                                                                            |
+| :-----------------------: | :---------------------------: | :----------------------------------------------------------------------------: | ---------------------------------------------------------------------------------------------------------------------------------- |
+| **Original DisplayCAL** | Legacy <br> v3.8.9.3, 2019 |                 [Official website](https://displaycal.net/)                  | Still available, but uses an outdated ArgyllCMS download package (v2.1.0). A newer ArgyllCMS version must be installed separately. |
+|  **DisplayCAL-py3 ❤️**  |     Actively maintained     | [Latest release](https://github.com/eoyilmaz/displaycal-py3/releases/latest) | **Recommended for modern systems.** Python 3-based community fork with ongoing development and updated instrument support.         |
+|      **ArgyllCMS**      |           v3.5.0            |                [Official website](https://www.argyllcms.com/)                | Required measurement and profiling engine. Can be downloaded automatically by DisplayCAL-py3 or installed manually.                |
 
-> **Tip:** Argyll CMS manual download required for official version or for offline installation
+> **Tip:** DisplayCAL-py3 can download a matching ArgyllCMS build automatically, but manual ArgyllCMS installation *strongly* required for *any offline setup* and for the *original DisplayCAL 3.8.9.3*.
 
 <p align="right">
   <a href="#table-of-contents">⬆ Toc</a>
@@ -37,21 +39,24 @@ DisplayCAL has a very good official documentation, but saving here fast tips & t
 
 ## Installation steps  
 
-- Download and install
-- Add ArgyllCMS: `File` -> `Locate ArgyllCMS executables`   
-	- **either** download Argyll CMS automatically and that's all  
-	- **or** point already downloaded location (try to omit `spaces` in dir names)   
-- Connect device:
-	- **SpyderX**: install Argyll USB drivers and check DeviceManager uses Argyll driver, not SpyderX native driver
-	- **X-Rite/Calibrite**: allow DisplayCAL to auto-detect device using `Tools` -> `Detect display device and instruments`  
+1. Download and install DisplayCAL. For modern systems, use the latest stable DisplayCAL-py3 release.  
+2. Configure ArgyllCMS:
+   * **DisplayCAL-py3:** If ArgyllCMS is not detected, allow DisplayCAL to download a matching build automatically via `File` -> `Locate ArgyllCMS executables` menu item.
+   * **Manual installation:** Download ArgyllCMS separately and specify its directory via `File` -> `Locate ArgyllCMS executables` menu item.
+   * **Original DisplayCAL 3.8.9.3:** Install a newer ArgyllCMS version *manually* instead of using the outdated built-in download and specify its `bin` directory to system `PATH` variable.  
+3. Connect the measurement instrument:
+   
+   * **SpyderX (Windows):** Install the ArgyllCMS instrument driver via `Tools` -> `Instrument` -> `Install ArgyllCMS instrument drivers` menu item *OR* directly from ArgyllCMS `usb` directory. Check Windows Device Manager to ensure that the ArgyllCMS driver is being used instead of the Datacolor driver.
+     
+   * **X-Rite / Calibrite:** Connect the instrument and let DisplayCAL detect it via `Tools` -> `Detect display device and instruments`. Most i1Display Pro-based colorimeters do not require a separate ArgyllCMS driver installation.
 
 > [!IMPORTANT]
-> python 3 project version could fail with errors during calibration process.
->
-> **Troubleshooting:**  
-> *Windows*: try clean install. If it doesn't help then ask any AI to support.    
-> *Linux*: use `flatpak`  
-> *MacOS*: read installation guides carefully  
+> DisplayCAL-py3 may occasionally install incorrectly with dependency-related issues, resulting in unexpected errors during the calibration process.
+
+> **Troubleshooting:**
+> * **Windows:** Perform at least `1` complete clean reinstall of DisplayCAL-py3. If doesn't help, ask AI to support.
+> * **Linux:** Try using the `Flatpak` version, which may avoid dependency-related issues.
+> * **macOS:** Check application permissions, see the platform-specific installation guide for details.
 
 <p align="right">
   <a href="#table-of-contents">⬆ Toc</a>
@@ -59,20 +64,17 @@ DisplayCAL has a very good official documentation, but saving here fast tips & t
 
 ## Calibration configuration  
 
-Recommendation: turn on `Options` -> `Show Advanced options`  
+DisplayCAL-py3 default (pre-configured) values are ready for optimal calibration and profiling result.  
+But for full options access turn on `Options` -> `Show Advanced options`.  
 
 ### Display & instrument tab
 
-- Choose your `display`  
-- Check that the `instrument` is correctly selected  
+- Choose your `Display`  
+- Check that the `Instrument` is correctly selected  
 - Select `Mode` and `Correction` <sup> see below</sup>  
 - Select `output levels` (`Full range` for PC/laptop)  
 
-#### Mode and corrections
-
-Different logic for different instruments  
-
-##### DataColor SpyderX   
+#### Mode and corrections - Datacolor SpyderX   
 
 `Mode` dropdown selects the hardware-level backlight calibration stored inside the sensor's firmware, while the `Correction` dropdown should almost always be left at `Auto (None)` unless you have a custom matrix file (`.ccmx`) created specifically for your exact monitor and SpyderX unit.  
 
@@ -99,7 +101,7 @@ The SpyderX handles backlight technology matching internally via the `Mode` menu
   <a href="#table-of-contents">⬆ Toc</a>
 </p>
 
-##### X-Rite/Calibrite
+#### Mode and corrections - X-Rite/Calibrite
   
 The logic is the exact opposite of the SpyderX: the `Mode` field controls sensor timing/refresh synchronization, while the `Correction` field is critical for matching your display's backlight spectrum using `.ccss` files
 
