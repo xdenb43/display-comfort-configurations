@@ -27,7 +27,7 @@ DisplayCAL has a very good official documentation, but saving here fast tips & t
 | ----------------------------- | ----------------------- | -------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
 | official                      | outdated<br>but working | <https://displaycal.net/>                    | possible to use but need to manually download latest Argyll CMS and add Argyll binaries to system path |
 | python 3 project<sup>❤️</sup> | actively maintained     | <https://github.com/eoyilmaz/displaycal-py3> | best choice for Dec 2026                                                                              |
-| Argyll CMS                    | actively maintaned      | <https://www.argyllcms.com/>                 | need to be downloaded manually sometimes                                                               |                                                             |
+| Argyll CMS                    | actively maintained     | <https://www.argyllcms.com/>                 | need to be downloaded manually sometimes                                                               |                                                             |
 
 > **Tip:** Argyll CMS manual download required for official version or for offline installation
 
@@ -46,10 +46,10 @@ DisplayCAL has a very good official documentation, but saving here fast tips & t
 	- **X-Rite/Calibrite**: allow DisplayCAL to auto-detect device using ```Tools``` -> ```Detect display device and instruments```  
 
 > [!IMPORTANT]
-> there could be some errors with python 3 project version during calibration process.
+> python 3 project version could fail with errors during calibration process.
 >
 > **Troubleshooting:**  
-> *Windows*: if any error is seen first time then try clean install. If it doesn't help then ask any AI to support.    
+> *Windows*: try clean install. If it doesn't help then ask any AI to support.    
 > *Linux*: use ```flatpak```  
 > *MacOS*: read installation guides carefully  
 
@@ -59,13 +59,13 @@ DisplayCAL has a very good official documentation, but saving here fast tips & t
 
 ## Calibration configuration  
 
-Recomendation: turn on ```Options``` -> ```Show Advanced options```  
+Recommendation: turn on ```Options``` -> ```Show Advanced options```  
 
 ### Display & instrument tab
 
 - Choose your ```display```  
-- Check ```instrument``` is currectly selected  
-- Select ```Mode``` and ```Correction``` <sup>see below</sup>  
+- Check that the ```instrument``` is correctly selected  
+- Select ```Mode``` and ```Correction``` <sup> see below</sup>  
 - Select ```output levels``` (```Full range``` for PC/laptop)  
 
 #### Mode and corrections
@@ -89,10 +89,11 @@ The SpyderX handles backlight technology matching internally via the ```Mode``` 
 
 	> **Note:** The SpyderX hardware firmware does **not** include a dedicated native mode for **OLED** or **QD-OLED** panels. For OLED displays, users typically select LCD PFS Phosphor WLED, RGB LED (or Generic) and rely on a custom ```.ccmx``` matrix correction for accuracy.  
 
-2. The ```correction``` field always set ```Auto (none)```  
-   The SpyderX does not support universal spectral corrections (```.ccss``` files) because Datacolor does not expose the sensor's raw spectral sensitivity curves to ArgyllCMS. Selecting ```.ccss``` files from the online database is either disabled or ineffective for the SpyderX.
+2. The `Correction` field (always set to `Auto (None)`)
    
-   **When to change it:** Only select a correction if you find or create a Colorimeter Correction Matrix (```.ccmx```) in the DisplayCAL Colorimeter Corrections database that was measured using a SpyderX alongside a spectrophotometer on your exact monitor model. (If you use a ```.ccmx``` file, make sure you set the Mode dropdown to the exact same mode that was used when that .ccmx was created—usually ```Generic``` or ```LCD White LED```).
+   The SpyderX does not support universal spectral corrections because Datacolor does not expose its raw spectral sensitivity curves to ArgyllCMS.
+
+   **When to change it:** Only if you apply a verified Colorimeter Correction Matrix (`.ccmx`) specifically created for the SpyderX and your exact monitor model.
 
 <p align="right">
   <a href="#table-of-contents">⬆ Toc</a>
@@ -123,7 +124,7 @@ The logic is the exact opposite of the SpyderX: the ```Mode``` field controls se
 
 | Parameter                               | Purpose                                                                                                                                                                                                                                                       | When to set                                                                                                                                                                                                                                                                                                            |
 |-----------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| White level drift compensation          | Periodically displays a reference white patch during measurements to check if the display's luminance has shifted                                                                                                                                             | OLED displays with aggressive ABL (Automatic Brightness Limiter) that cannot be disabled in the service menu, When a display or projector experiences significant brightness shifts as it warms up (e.g., older CCFL-backlit LCDs, projectors, or plasma TVs)                                                          |
+| White level drift compensation          | Periodically displays a reference white patch during measurements to check if the display's luminance has shifted                                                                                                                                             | When a display or projector experiences significant brightness shifts as it warms up (e.g., older CCFL-backlit LCDs, projectors, or plasma TVs).<br>OLED displays with aggressive ABL (Automatic Brightness Limiter) that cannot be disabled in the service menu.                                                          |
 | Black level drift compensation          | Compensates for thermal drift in the measurement device itself by periodically measuring a black patch                                                                                                                                                        | **Only when using spectrophotometers**                                                                                                                                                                                                                                                                                 |
 | Override minimum display update delay   | Forces a manual wait time (in milliseconds) between the moment DisplayCAL sends a patch color change and when it actually appears on screen. By default, ArgyllCMS automatically measures the output latency (typically around 200 ms) or uses a safe default | Only in rare cases where external hardware sits between the GPU and the display, introducing heavy input lag (e.g., external video processors, LUT boxes, AV receivers, wireless HDMI, or capture cards), which could cause the sensor to read the previous patch instead of the new one                               |
 | Override display settle time multiplier | Multiplies (extends or shortens) the time DisplayCAL waits after a patch appears on screen so the panel pixels or phosphors fully settle into a stable luminance state before taking a reading. ```1.000000``` is the standard default                        | A multiplier **greater than 1** (e.g., ```1.5``` or ```2.0```) is useful for slow-responding displays with noticeable persistence or ghosting (CRTs, plasmas, or slow VA panels with heavy overdrive artifacts) <br> A multiplier **less than 1** is occasionally used to speed up measurements on ultra-fast displays |
@@ -136,8 +137,7 @@ The logic is the exact opposite of the SpyderX: the ```Mode``` field controls se
 
 #### Calibration speed
 
-The **Calibration speed** slider controls the number of grayscale calibration passes and patches measured to build the 1D video card LUT (VCGT) before profiling begins. More passes yield smoother grayscale transitions (reducing color banding) at the cost of extra measurement time.
-
+The **Calibration speed** slider controls the number of grayscale calibration passes and patches measured to build the 1D video card LUT (VCGT) before profiling begins. More passes yield smoother grayscale transitions (reducing color banding) at the cost of extra measurement time.  
 
 | Calibration Speed    | Patches / Passes          | Colorimeters | Spectrophotometers | When to Choose It                                                                                                                                            |
 | :-------------------- | :------------------------- | :------------ | :------------------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -146,7 +146,6 @@ The **Calibration speed** slider controls the number of grayscale calibration pa
 | **Medium**           | ~48–64 patches (3 passes) | ~3–5 min     | ~10–15 min         | Good step up for displays with noticeable factory grayscale tinting, non-linear gamma, or when using a `Single curve + matrix` profile.                      |
 | **Slow**             | ~96 patches (4 passes)    | ~6–10 min    | ~20–30 min         | Recommended for problematic panels needing heavier VCGT correction or when chasing maximum grayscale accuracy.                                               |
 | **Very slow**        | ~192+ patches (5+ passes) | ~12–20 min   | ~40–60+ min        | Only for displays with severe tonal jumps/banding, or critical reference profiles (not recommended for slow spectrophotometers due to thermal drift).        |
-
 
 > **Tip:** Calibration speed **only affects grayscale calibration (white balance and gamma)**—it does not change the accuracy of the final ICC color profile, which is determined by the patch count on the **Profiling** tab.
 
@@ -161,7 +160,7 @@ The **Calibration speed** slider controls the number of grayscale calibration pa
 The **Profile type** setting determines how DisplayCAL mathematically describes your display's color behavior inside the ICC profile.
 Choosing the right type is a balance between **color accuracy** (especially on non-linear panels) and **application compatibility** (especially in Windows and games).
 
-| Profile Type                     | Structure & Complexity                              | Pros                                                                                                                                                                                  | Cons                                                                                                                                                                     | When to Choose It                                                                                                                              |
+| Profile Type                     | Structure & complexity                              | Pros                                                                                                                                                                                  | Cons                                                                                                                                                                     | When to choose It                                                                                                                              |
 | -------------------------------- | --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------- |
 | **XYZ LUT + matrix** *(Default)* | 3D Lookup Table + fallback Matrix + 1D curves       | **Highest accuracy.** Captures complex, non-linear display behavior (saturation shifts, hue twists, cross-talk). Includes a matrix fallback for apps that don't support LUT profiles. | Larger file size. **Ignored or mishandled by some Windows apps**, browsers, or games that only read simple matrix profiles. Requires more patches (400+) to look smooth. | **Best for color-critical work** (Adobe Photoshop, Lightroom, Capture One, GIMP, darktable) on macOS or properly configured Windows workflows. |
 | **Curves + matrix**              | 3x 1D Tone Response Curves (RGB) + 3x3 Color Matrix | **Maximum compatibility.** Fast, lightweight, and supported by virtually every color-managed app, browser, and OS compositor. Smooth gradients even with fewer patches.               | Assumes the display behaves linearly (additive RGB). Cannot correct complex hue shifts or non-linear saturation errors.                                                  | **Best for general Windows use, gaming, web browsing**, or older/buggy software that breaks with LUT profiles.                                 |
@@ -172,13 +171,16 @@ Choosing the right type is a balance between **color accuracy** (especially on n
 > * Use **`XYZ LUT + matrix`** (with ~400–1000+ patches) for **photo/video editing and color-critical apps**.
 > * Use **`Curves + matrix`** (with ~100–250 patches) if you notice **color shifts, broken shadows, or ignored profiles** in Windows apps, browsers, or games.
 
+<p align="right">
+  <a href="#table-of-contents">⬆ Toc</a>
+</p>
 
 #### Amount of Patches  
 
 The **Amount of patches** slider controls how many color samples DisplayCAL measures across your display's gamut to build the final ICC profile.
 The optimal number depends heavily on your chosen **Profile type** and **measurement instrument**.
 
-| Patches count                             | Approx. time<br>colorimeter | Approx. time<br>Spectrophotometer | Best matching profile type                       | When to choose                                                                                                                                                                                   |
+| Patches count                             | Approx. time<br>colorimeter | Approx. time<br>spectrophotometer | Best matching profile type                       | When to choose                                                                                                                                                                                   |
 | ----------------------------------------- | --------------------------- | --------------------------------- | ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | **~50–175**<br>*(Small / Auto-optimized)* | ~2–5 min                    | ~6–15 min                         | **Curves + matrix**<br>**Single curve + matrix** | **Ideal for matrix profiles.** Since matrix profiles only calculate 3 primary chromaticities and tone curves, adding hundreds of extra patches gives almost zero accuracy benefit.               |
 | **~400–600**<br>*(Medium)*                | ~10–15 min                  | ~30–45 min                        | **XYZ LUT + matrix**                             | **Minimum recommended for LUT profiles.** Captures non-linear gamut behavior well enough for general photo editing without overly long run times.                                                |
