@@ -13,15 +13,14 @@ This page collects practical tips and tricks based on hands-on experience.
 - [Installation steps](#installation-steps)
 - [Calibration configuration](#calibration-configuration)
   - [Display & instrument tab](#display--instrument-tab)
-    - [Mode and corrections](#mode-and-corrections)
-      - [Datacolor SpyderX](#datacolor-spyderx)
-      - [X-Rite/Calibrite](#x-ritecalibrite)
-    - [Other params explanation](#other-params-explanation)
+    - [Datacolor SpyderX](#mode-and-corrections---datacolor-spyderx)
+    - [X-Rite/Calibrite](#mode-and-corrections---x-ritecalibrite)
+    - [Other parameters explanation (use defaults)](#other-parameters-explanation-use-defaults)
   - [Calibration tab](#calibration-tab)
     - [Calibration speed](#calibration-speed)
   - [Profiling tab](#profiling-tab)
-	- [Profile type](#profile-type)
-	- [Amount of patches](#amount-of-patches)
+    - [Profile type](#profile-type)
+    - [Amount of patches](#amount-of-patches)
 
 ## Download links  
 
@@ -137,47 +136,42 @@ The logic is the exact opposite of the SpyderX: the `Mode` field controls sensor
   <a href="#table-of-contents">⬆ Toc</a>
 </p>
 
-### Calibration tab  
+### Calibration tab
 
 #### Calibration speed
 
-The `Calibration speed` setting controls how much time and measurement effort DisplayCAL spends calibrating the display before profiling begins.
+The `Calibration speed` setting controls the time and measurement effort spent on grayscale calibration before profiling begins.
 
-It determines the number of grayscale measurements, iterative refinement passes, and calibration tolerances used to adjust the display's neutral axis, white point, and tone response.
+Lower speeds perform more test measurements and refinement passes, use tighter accuracy tolerances, and allow more thorough calibration of the display's grayscale response.
 
-Lower calibration speeds perform more measurements and refinement passes, allowing tighter convergence toward the calibration targets at the cost of additional measurement time.
-
-|  Calibration speed   | Refinement passes | Grayscale measurements per pass<sup>*</sup> | When to choose                                                                                                                                                                       |
-| :--------------------: | :-----------------: | :-------------------------------------------: | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-|    **Very high**     |         1         |                     16                      | **Quick calibration and basic checks.** Suitable when the display is already close to the desired white point and grayscale response.                                                |
-| **High** *(Default)* |         2         |                   16 → 32                   | **Recommended for most displays.** Provides a good balance between calibration accuracy and measurement time. Suitable for office, web, digital graphics, and general photo editing. |
-|      **Medium**      |         3         |                16 → 32 → 64                 | **More thorough calibration.** Useful when the display has noticeable grayscale inaccuracies, white balance deviations, or when tighter calibration tolerances are desired.          |
-|       **Low**        |         4         |              12 → 24 → 48 → 96              | **High-effort calibration.** Consider for displays with difficult grayscale tracking or when Medium does not achieve the desired calibration results.                                |
-|     **Very low**     |         5         |           8 → 16 → 32 → 64 → 128            | **Maximum calibration effort.** Intended for demanding calibration scenarios or troubleshooting. Usually unnecessary for routine display calibration.                                |
-
-> \*The measurement sequences represent grayscale refinement samples for each iteration, not the total number of physical measurements. Additional preliminary measurements and verification readings are also performed.*
+| Calibration speed | Relative effort | When to choose |
+| :----------------: | :-------------: | :-------------------------------------------------------------------------------------------------------------------------------- |
+| **Very high** | Minimum | **Quick calibration.** Suitable when the display is already close to the desired white point and grayscale response. |
+| **High** *(Default)* | Moderate | **Recommended for most displays.** Provides a good balance between calibration accuracy and measurement time. |
+| **Medium** | Increased | **More thorough calibration.** Use when additional refinement is desired or High does not achieve the required calibration accuracy. |
+| **Low** | High | **Demanding calibration.** Consider when tighter calibration tolerances and additional refinement are necessary. |
+| **Very low** | Maximum | **Maximum calibration effort.** Intended for specialized calibration tasks. Usually unnecessary for routine display calibration. |
 
 > **Key takeaways:**
-> * **High** is the recommended default for most calibration tasks. It provides a good balance between accuracy and measurement time.
-> * **Medium** is worth considering when the display has noticeable white balance or grayscale tracking deviations, or when additional calibration refinement is desired.
-> * **Low** and **Very low** are intended for specific situations where additional refinement is justified by measurement results. They are generally unnecessary for routine calibration.
-> * **Very high** is suitable for quick calibration checks or displays that already track the desired grayscale and white point accurately.
+> * **High** is the recommended default for most calibration tasks.
+> * **Medium** is worth considering when additional grayscale refinement is desired.
+> * **Low** and **Very low** are rarely necessary for routine calibration.
+> * **Very high** is suitable for quick calibration when the display is already close to the target.
 
 > [!IMPORTANT]
 > Calibration speed affects the grayscale calibration process and the resulting calibration curves (VCGT) used by the graphics card's 1D video LUT. It does not change the number of color patches measured during profiling or the sampling density of the ICC profile's color characterization.
-
-However, overall profile accuracy depends on both calibration and profiling, as well as the accuracy and repeatability of the measurement instrument and display.
+>
+> Overall color accuracy depends on both calibration and profiling, as well as the accuracy and repeatability of the measurement instrument and display.
 
 > [!NOTE]
-> Calibration speed does not directly determine the smoothness of displayed gradients or eliminate color banding. Such artifacts can also be caused by limited video card LUT resolution, driver behavior, signal bit depth, or calibration LUT loading.
+> Calibration speed does not directly determine gradient smoothness or eliminate color banding. Such artifacts may also result from limited GPU LUT precision, driver behavior, signal bit depth, or calibration curve loading.
 >
-> Calibration speed is not applicable when the tone curve is set to `As measured`, in which case DisplayCAL hides this setting
-
+> Calibration speed does not apply when the tone curve is set to `As measured`, in which case DisplayCAL hides this setting.
 <p align="right">
   <a href="#table-of-contents">⬆ Toc</a>
 </p>
 
-### Profiling tab  
+### Profiling tab
 
 #### Profile type
 
@@ -187,56 +181,56 @@ The main difference between profile types is how accurately they can represent t
 
 | Profile Type | Structure & complexity | Pros | Cons | When to choose |
 | -------------------------------- | --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| **XYZ LUT + matrix** *(Default)* | 3D XYZ Color Lookup Table (cLUT) + fallback shaper curves and 3×3 matrix | **Most flexible and detailed characterization.** Can describe complex, non-additive display behavior that a matrix-based model cannot fully represent. Includes matrix/shaper tags as a fallback for applications or CMMs that do not support LUT-based profiles. Supports LUT-based rendering intents and gamut mapping workflows. | More complex profile structure. Requires more measurement patches for reliable results. Sparse or uneven measurements can lead to inaccuracies, unevenness, or contouring. Applications using only the matrix fallback cannot benefit from the full LUT characterization. | **Recommended as the default choice.** Particularly useful when the display exhibits complex color behavior or when maximum characterization flexibility is desired. Also suitable for general use thanks to its matrix fallback. |
-| **Curves + matrix** | 3 independent 1D shaper curves (one per RGB channel) + 3×3 matrix | Good accuracy for displays with predictable, additive RGB behavior. Relatively compact profile. Generally produces smooth results and requires fewer measurement patches than LUT-based profiles. Broad compatibility with color-managed applications. | Cannot fully describe complex, non-additive display behavior or interactions between RGB channels. Does not support perceptual or saturation rendering intents. | A good choice for well-behaved displays that can be accurately described by a matrix and independent tone response curves. Also useful when a simpler matrix-based profile is required for compatibility. |
-| **Single curve + matrix** | 1 shared 1D shaper curve for all RGB channels + 3×3 matrix | Simple matrix-based profile. Uses the same tone response curve for all three channels, which can help with applications that do not handle separate channel curves correctly. | Cannot represent differences between the individual R, G, and B tone response curves. May be less accurate when the channels have noticeably different responses. Does not support perceptual or saturation rendering intents. | Use only when an application or color management system has compatibility issues with independent RGB shaper curves. |
+| **XYZ LUT + matrix** *(Default)* | 3D XYZ Color Lookup Table (cLUT) + matrix/TRC tags | **Most flexible characterization.** Can describe complex, non-additive display behavior that a matrix-based model cannot fully represent. Includes matrix/TRC tags as a fallback for CMMs that cannot use LUT-based profile data. Supports additional perceptual and saturation rendering tables when configured through advanced gamut mapping options. | More complex profile structure. Requires more measurement patches for reliable results. Sparse or uneven measurements can lead to inaccuracies, unevenness, or contouring. Applications using only the matrix fallback cannot benefit from the full LUT characterization. | **Recommended as the default choice.** Particularly useful when the display exhibits complex color behavior or when maximum characterization flexibility is desired. Also suitable for general use thanks to its matrix fallback. |
+| **Curves + matrix** | 3 independent 1D shaper curves (one per RGB channel) + 3×3 matrix | Good accuracy for displays with predictable, additive RGB behavior. Relatively compact profile. Generally produces smooth results and requires fewer measurement patches than LUT-based profiles. Broad compatibility with color-managed applications. | Cannot fully describe complex, non-additive display behavior or interactions between RGB channels. Does not support perceptual or saturation rendering intents. | A good choice for well-behaved displays that can be accurately described by a matrix and independent tone response curves. Also useful when a simpler matrix-based profile is specifically needed for compatibility. |
+| **Single curve + matrix** | 1 shared 1D shaper curve for all RGB channels + 3×3 matrix | Uses one shared tone response curve for all RGB channels. Can help preserve grayscale neutrality when independent channel curves introduce unwanted color tints. | Cannot represent differences between individual RGB channel responses. May be less accurate when channels have noticeably different tone response characteristics. Does not support perceptual or saturation rendering intents. | Use when independent RGB curves degrade grayscale neutrality despite an otherwise good calibration. |
 | **Gamma + matrix** | 3 independent gamma functions (one per RGB channel) + 3×3 matrix | Simple and compact profile structure. Allows individual gamma values for each RGB channel. | Less flexible than arbitrary shaper curves. Cannot accurately describe tone response curves that deviate from a simple gamma function, such as the sRGB transfer function. Does not support perceptual or saturation rendering intents. | For specific compatibility requirements where applications expect simple gamma-based tone response curves. |
-| **Single gamma + matrix** | 1 shared gamma function for all RGB channels + 3×3 matrix | Simplest matrix-based option with a single gamma function shared across all channels. Can accommodate applications that do not accept independent gamma curves. | Least flexible option. Cannot describe channel-specific tone response differences or deviations from a simple gamma function. Does not support perceptual or saturation rendering intents. | Use only when required by specific legacy software or compatibility limitations. |
+| **Single gamma + matrix** | 1 shared gamma function for all RGB channels + 3×3 matrix | Simplest matrix-based option with a single gamma function shared across all channels. Can accommodate applications that do not accept independent gamma curves. | Least flexible option. Cannot describe channel-specific tone response differences or deviations from a simple gamma function. Does not support perceptual or saturation rendering intents. | Use when a shared gamma function helps preserve grayscale neutrality better than independent channel gamma values. |
 
-> **Rule of thumb:**  
+> **Rule of thumb:**
 > * Use **`XYZ LUT + matrix`** as the default choice when you want the most detailed characterization of your display. Its matrix fallback also provides compatibility with applications that cannot use LUT-based profiles.
 > * Use **`Curves + matrix`** when the display behaves predictably and additively, or when a simpler matrix-based profile is specifically needed.
-> * Use **`Single curve + matrix`**, **`Gamma + matrix`**, or **`Single gamma + matrix`** only when a specific application or compatibility requirement calls for them.
+> * Use **`Single curve + matrix`**, **`Gamma + matrix`**, or **`Single gamma + matrix`** only when a specific display characteristic or compatibility requirement calls for them.
 
 > [!NOTE]
-> The number of measurement patches depends on the display, the profile type, the desired accuracy, and the available measurement time. Matrix/shaper profiles generally require fewer patches, while LUT-based profiles benefit from denser measurements. As a rough reference, ArgyllCMS suggests a few hundred patches as a minimum, around 200–600 for typical profiling, and 1000–2000 for high-quality display characterization. These are guidelines, not strict requirements.
+> The required number of measurement patches depends on the display, profile type, and testchart distribution. DisplayCAL's Auto-optimized testchart recommends **175 patches for XYZ LUT profiles** (112 minimum). Lab LUT profiles require more measurements: approximately 600 recommended, with 425 as the minimum. These values are practical guidelines, not strict requirements.
 
 > [!IMPORTANT]
-> Profile type alone does not determine application compatibility or color accuracy. An application must support ICC color management to use the display profile. Applications that ignore ICC profiles, including many games, will not benefit from either LUT-based or matrix-based profiles.
+> Profile type alone does not determine application compatibility or color accuracy. Applications need ICC color management to use the profile's color characterization for color space conversions.
+>
+> Applications that ignore ICC profiles may still be affected by calibration curves (VCGT) loaded into the graphics card's 1D video LUT. However, VCGT does not provide full color management or gamut mapping.
 
 <p align="right">
   <a href="#table-of-contents">⬆ Toc</a>
 </p>
 
-#### Amount of patches  
+#### Amount of patches
 
 The optimal `Amount of patches` depends on the display's behavior, the selected profile type, the desired characterization accuracy, and measurement stability.
 
-For DisplayCAL's optimized XYZ LUT profiling, **175 patches is the recommended default**, not a low-quality or basic setting. Increasing the patch count is optional and should be justified by the display's characteristics or specific accuracy requirements.
+For DisplayCAL's optimized XYZ LUT profiling, **175 patches is the recommended default**, while 112 patches is the minimum. Increasing the patch count is optional and should be justified by the display's characteristics or specific accuracy requirements.
 
-| Intended use                                         | Recommended patches |   Profile type   | When to choose                                                                                                                                                                 |
-| ---------------------------------------------------- | :-----------------: | :--------------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Office & everyday use**                            |       **175**       | XYZ LUT + matrix | Standard display characterization for everyday desktop use, office applications, and general-purpose tasks.                                                                    |
-| **Web browsing & sRGB content**                      |       **175**       | XYZ LUT + matrix | Suitable for web browsing, viewing sRGB content, and general color-managed applications.                                                                                       |
-| **Web design & digital graphics**                    |       **175**       | XYZ LUT + matrix | Recommended for creating websites, interfaces, and digital graphics where accurate color reproduction is important.                                                            |
-| **General photo editing**                            |     **175–300**     | XYZ LUT + matrix | Suitable for most photographic workflows. Additional measurements may be useful for displays with more complex color behavior.                                                 |
-| **Professional photo editing & print soft proofing** |     **175–600**     | XYZ LUT + matrix | Consider a denser testchart when working with demanding color-critical workflows or when profile verification indicates that additional characterization may improve accuracy. |
-| **Video editing (ICC profiling)**                    |       **175**       | XYZ LUT + matrix | Standard display characterization. Video editing alone does not require a higher patch count.                                                                                  |
-| **DaVinci Resolve (dedicated 3D LUT)**               |      **1,553**      | XYZ LUT + matrix | DisplayCAL's recommended default for its dedicated Resolve 3D LUT workflow (D65, Rec.709 / 1886).                                                                              |
-| **Specialized high-accuracy characterization**       |    **600–2,000**    | XYZ LUT + matrix | For demanding characterization tasks or displays with complex behavior, provided that the display and measurement instrument remain stable throughout the process.             |
+| Intended use | Recommended patches | Profile type | When to choose |
+| -------------------------------- | :-----------------: | :--------------: | -------------------------------------------------------------------------------------------------------------------------------- |
+| **Office, Web & everyday use** | **175** | XYZ LUT + matrix | Recommended standard characterization for everyday use, web browsing, and general desktop applications. |
+| **Web design & digital graphics** | **175** | XYZ LUT + matrix | Suitable for creating websites, interfaces, and digital graphics requiring accurate color reproduction. |
+| **General & professional photo editing** | **175** | XYZ LUT + matrix | Suitable for most photographic workflows, including print soft proofing. Additional measurements may be useful if display characteristics or verification results justify them. |
+| **Video editing (ICC profiling)** | **175** | XYZ LUT + matrix | Standard display characterization. Video editing alone does not require a higher patch count. |
+| **DaVinci Resolve (dedicated 3D LUT)** | **1,553** | XYZ LUT + matrix | Default testchart for DisplayCAL's dedicated Resolve 3D LUT workflow (D65, Rec.709 / 1886). |
+| **Additional high-density characterization** | **300–600** | XYZ LUT + matrix | Optional for displays with complex color behavior or when independent verification reveals systematic color inaccuracies that may benefit from denser profiling measurements. |
+| **Specialized high-accuracy characterization** | **1,000–2,000** | XYZ LUT + matrix | For demanding characterization tasks where additional measurement density is justified and the display and instrument remain stable throughout the process. |
 
-> **Key takeaways:**  
-> * **175 patches is the recommended default for XYZ LUT + matrix profiles** when using DisplayCAL's optimized testchart. It provides a good balance between characterization accuracy and measurement time.
-> * **For office, web, digital graphics, and general photo editing**, 175 patches is normally sufficient. There is no need to increase the count solely because the work involves photography or digital content creation.
-> * **For demanding photographic workflows**, consider increasing the count to 300–600 patches when display characteristics or verification results justify it.
+> **Key takeaways:**
+> * **175 patches is the recommended default for XYZ LUT + matrix profiles** when using DisplayCAL's Auto-optimized testchart.
+> * **For office, web, digital graphics, and photo editing**, 175 patches is normally sufficient. The intended application alone is not a reason to increase the count.
+> * **For more demanding workflows**, consider additional measurements only when display characteristics or verification results justify them.
 > * **For DaVinci Resolve**, use the dedicated Resolve 3D LUT workflow with its default 1,553 patches. This is a separate workflow from ordinary ICC profiling.
-> * **For specialized high-accuracy profiling**, 600–2,000 patches can be considered, but additional measurements do not guarantee proportionally better results.
 
 > [!IMPORTANT]
-> The number of patches is independent of the measurement instrument's nominal accuracy. Different instruments may require different measurement times and have different stability characteristics, but they do not inherently require different patch counts.
+> The number of patches does not need to be adjusted automatically for different measurement instruments. Colorimeters and spectrophotometers may differ in measurement speed, accuracy, and stability, but these differences do not inherently require different patch counts.
 
 > [!NOTE]
-> ArgyllCMS provides general guidelines of around 200–600 patches for typical display characterization and 1,000–2,000 for high-quality characterization. DisplayCAL's optimized XYZ LUT testcharts can achieve good results with fewer measurements due to their optimized patch distribution. These recommendations should not be treated as conflicting requirements.
+> ArgyllCMS provides general guidelines of around 200–600 patches for typical display characterization and 1,000–2,000 for high-quality characterization. These are broad guidelines rather than strict requirements. DisplayCAL's optimized XYZ LUT testcharts use a more efficient patch distribution, allowing good characterization with fewer measurements.
 
 <p align="right">
   <a href="#table-of-contents">⬆ Toc</a>
