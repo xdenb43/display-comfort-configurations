@@ -1,6 +1,9 @@
 # DisplayCAL tips & tricks     
   
-DisplayCAL has a very good official documentation, but saving here fast tips & tricks
+DisplayCAL has a very good official documentation, but saving here fast tips & tricks.
+
+> [!NOTE]
+> Everything regarding SpyderX below also applies to most of the Spyder family excluding hardware/firmware limitations (e.g. OLED and QD-OLED native support).
 
 ## Table of contents
 
@@ -23,7 +26,7 @@ DisplayCAL has a very good official documentation, but saving here fast tips & t
 | Repo                          | State                   | Link                                         | Comment                                                                                                |
 | ----------------------------- | ----------------------- | -------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
 | official                      | outdated<br>but working | <https://displaycal.net/>                    | possible to use but need to manually download latest Argyll CMS and add Argyll binaries to system path |
-| python 3 project<sup>❤️</sup> | actively maintained     | <https://github.com/eoyilmaz/displaycal-py3> | best variant for Dec 2026                                                                              |
+| python 3 project<sup>❤️</sup> | actively maintained     | <https://github.com/eoyilmaz/displaycal-py3> | best choice for Dec 2026                                                                              |
 | Argyll CMS                    | actively maintaned      | <https://www.argyllcms.com/>                 | need to be downloaded manually sometimes                                                               |                                                             |
 
 > **Tip:** Argyll CMS manual download required for official version or for offline installation
@@ -36,7 +39,7 @@ DisplayCAL has a very good official documentation, but saving here fast tips & t
 
 - Download and install
 - Add ArgyllCMS: ```File``` -> ```Locate ArgyllCMS executables```   
-	- **either** download argyllcms automatically and that's all  
+	- **either** download Argyll CMS automatically and that's all  
 	- **or** point already downloaded location (try to omit ```spaces``` in dir names)   
 - Connect device:
 	- **SpyderX**: install Argyll USB drivers and check DeviceManager uses Argyll driver, not SpyderX native driver
@@ -45,7 +48,7 @@ DisplayCAL has a very good official documentation, but saving here fast tips & t
 > [!IMPORTANT]
 > there could be some errors with python 3 project version during calibration process.
 >
-> **Troubleshooting**:  
+> **Troubleshooting:**  
 > *Windows*: if any error is seen first time then try clean install. If it doesn't help then ask any AI to support.    
 > *Linux*: use ```flatpak```  
 > *MacOS*: read installation guides carefully  
@@ -77,21 +80,19 @@ The SpyderX handles backlight technology matching internally via the ```Mode``` 
 
 1. The ```Mode``` field (SpyderX backlight presets)
 
-| Mode                                               | Backlight technology                                     | When to choose                                                                                                                                                          |
-| -------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Generic                                            | Standard                                                 | Use as a fallback if you are completely unsure of your display's backlight type, or for older standard-gamut displays                                                      |
-| LCD White LED<br>(Standard LED)                    | Blue LED + Yellow Phosphor<br>(typical WLED)             | **Most common choice for standard-gamut (~100% sRGB) displays.** Select this for typical office monitors and standard laptop panels.                                       |
-| LCD PFS Phosphor WLED, RGB LED<br>(Wide Gamut LED) | Potassium Fluorosilicate (PFS / KSF) Phosphor or RGB LED | **Best choice for modern wide-gamut (~95–100% DCI-P3) displays.** Select this for Apple Retina/Studio displays, modern gaming monitors (Nano IPS), and wide-gamut laptops. |
-| LCD GB-r-LED                                       | Green-Blue LED + Red Phosphor                            | Select this for older professional wide-gamut (~99% AdobeRGB) photo-editing monitors (e.g., older Dell UltraSharp UP series, Eizo ColorEdge, BenQ SW, NEC PA).             |
+   | Mode                                               | Backlight technology                                     | When to choose                                                                                                                                                             |
+   | -------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+   | Generic                                            | Standard                                                 | Use as a fallback if you are completely unsure of your display's backlight type, or for older standard-gamut displays                                                      |
+   | LCD White LED<br>(Standard LED)                    | Blue LED + Yellow Phosphor<br>(typical WLED)             | **Most common choice for standard-gamut (~100% sRGB) displays.** Select this for typical office monitors and standard laptop panels.                                       |
+   | LCD PFS Phosphor WLED, RGB LED<br>(Wide Gamut LED) | Potassium Fluorosilicate (PFS / KSF) Phosphor or RGB LED | **Best choice for modern wide-gamut (~95–100% DCI-P3) displays.** Select this for Apple Retina/Studio displays, modern gaming monitors (Nano IPS), and wide-gamut laptops. |
+   | LCD GB-r-LED                                       | Green-Blue LED + Red Phosphor                            | Select this for older professional wide-gamut (~99% AdobeRGB) photo-editing monitors (e.g., older Dell UltraSharp UP series, Eizo ColorEdge, BenQ SW, NEC PA).             |
 
-> [!NOTE] 
-> The SpyderX hardware firmware does **not** include a dedicated native mode for **OLED** or **QD-OLED** panels. For OLED displays, users typically select LCD PFS Phosphor WLED, RGB LED (or Generic) and rely on a custom ```.ccmx``` matrix correction for accuracy.  
+	> **Note:** The SpyderX hardware firmware does **not** include a dedicated native mode for **OLED** or **QD-OLED** panels. For OLED displays, users typically select LCD PFS Phosphor WLED, RGB LED (or Generic) and rely on a custom ```.ccmx``` matrix correction for accuracy.  
 
 2. The ```correction``` field always set ```Auto (none)```  
-The SpyderX does not support universal spectral corrections (```.ccss``` files) because Datacolor does not expose the sensor's raw spectral sensitivity curves to ArgyllCMS.
-Selecting ```.ccss``` files from the online database is either disabled or ineffective for the SpyderX.
-
-**When to change it:** Only select a correction if you find or create a Colorimeter Correction Matrix (```.ccmx```) in the DisplayCAL Colorimeter Corrections database that was measured using a SpyderX alongside a spectrophotometer on your exact monitor model. (If you use a ```.ccmx``` file, make sure you set the Mode dropdown to the exact same mode that was used when that .ccmx was created—usually ```Generic``` or ```LCD White LED```).
+   The SpyderX does not support universal spectral corrections (```.ccss``` files) because Datacolor does not expose the sensor's raw spectral sensitivity curves to ArgyllCMS. Selecting ```.ccss``` files from the online database is either disabled or ineffective for the SpyderX.
+   
+   **When to change it:** Only select a correction if you find or create a Colorimeter Correction Matrix (```.ccmx```) in the DisplayCAL Colorimeter Corrections database that was measured using a SpyderX alongside a spectrophotometer on your exact monitor model. (If you use a ```.ccmx``` file, make sure you set the Mode dropdown to the exact same mode that was used when that .ccmx was created—usually ```Generic``` or ```LCD White LED```).
 
 <p align="right">
   <a href="#table-of-contents">⬆ Toc</a>
@@ -103,15 +104,16 @@ The logic is the exact opposite of the SpyderX: the ```Mode``` field controls se
 
 1. The ```Mode``` field (sensor timing & refresh sync)
 
-| Mode                 | When to choose                                                                                                                                                                                                                          |
-| -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| LCD<br>(generic)     | **Default for almost all modern displays.** Use this for standard LCDs (IPS, VA, TN) as well as **OLED** and **QD-OLED** panels (even though it says "LCD")                                                                             |
-| Refresh<br>(generic) | Use for **pulse-driven or flickering displays** where the image is drawn sequentially or strobed—such as **CRTs, plasma TVs, DLP projectors,** or displays with aggressive **PWM dimming** / black frame insertion (BFI / ULMB) enabled |
+   | Mode                 | When to choose                                                                                                                                                                                                                          |
+   | -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+   | LCD<br>(generic)     | **Default for almost all modern displays.** Use this for standard LCDs (IPS, VA, TN) as well as **OLED** and **QD-OLED** panels (even though it says "LCD")                                                                             |
+   | Refresh<br>(generic) | Use for **pulse-driven or flickering displays** where the image is drawn sequentially or strobed—such as **CRTs, plasma TVs, DLP projectors,** or displays with aggressive **PWM dimming** / black frame insertion (BFI / ULMB) enabled |
 
 2. The ```Correction``` field (spectral corrections ```.ccss``` vs ```.ccmx```)  
-Because X-Rite/Calibrite sensors store their factory spectral sensitivity curves inside the hardware firmware, ArgyllCMS can combine those curves with **Colorimeter Correction Spectral Samples** (```.ccss```) to accurately profile any display technology.
-- Step 1: Check the online database first for your exact monitor model (or panel model) 
-- Step 2: Fallback to built-in spectral corrections (if your exact monitor is not in the online database). Built-in corrections have very good naming so it's easy to choose the right one.
+   Because X-Rite/Calibrite sensors store their factory spectral sensitivity curves inside the hardware firmware, ArgyllCMS can combine those curves with **Colorimeter Correction Spectral Samples** (```.ccss```) to accurately profile any display technology.
+   
+   - Step 1: Check the online database first for your exact monitor model (or panel model) 
+   - Step 2: Fallback to built-in spectral corrections (if your exact monitor is not in the online database). Built-in corrections have user-friendly names so it's easy to choose the correct one.
 
 <p align="right">
   <a href="#table-of-contents">⬆ Toc</a>
