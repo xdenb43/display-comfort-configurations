@@ -26,7 +26,7 @@ DisplayCAL has a very good official documentation, but saving here fast tips & t
 | Repo                          | State                   | Link                                         | Comment                                                                                                |
 | ----------------------------- | ----------------------- | -------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
 | official                      | outdated<br>but working | <https://displaycal.net/>                    | possible to use but need to manually download latest Argyll CMS and add Argyll binaries to system path |
-| python 3 project<sup>❤️</sup> | actively maintained     | <https://github.com/eoyilmaz/displaycal-py3> | best choice for Dec 2026                                                                              |
+| python 3 project<sup> ❤️</sup> | actively maintained     | <https://github.com/eoyilmaz/displaycal-py3> | best choice for Dec 2026                                                                              |
 | Argyll CMS                    | actively maintained     | <https://www.argyllcms.com/>                 | need to be downloaded manually sometimes                                                               |                                                             |
 
 > **Tip:** Argyll CMS manual download required for official version or for offline installation
@@ -38,19 +38,19 @@ DisplayCAL has a very good official documentation, but saving here fast tips & t
 ## Installation steps  
 
 - Download and install
-- Add ArgyllCMS: ```File``` -> ```Locate ArgyllCMS executables```   
+- Add ArgyllCMS: `File` -> `Locate ArgyllCMS executables`   
 	- **either** download Argyll CMS automatically and that's all  
-	- **or** point already downloaded location (try to omit ```spaces``` in dir names)   
+	- **or** point already downloaded location (try to omit `spaces` in dir names)   
 - Connect device:
 	- **SpyderX**: install Argyll USB drivers and check DeviceManager uses Argyll driver, not SpyderX native driver
-	- **X-Rite/Calibrite**: allow DisplayCAL to auto-detect device using ```Tools``` -> ```Detect display device and instruments```  
+	- **X-Rite/Calibrite**: allow DisplayCAL to auto-detect device using `Tools` -> `Detect display device and instruments`  
 
 > [!IMPORTANT]
 > python 3 project version could fail with errors during calibration process.
 >
 > **Troubleshooting:**  
 > *Windows*: try clean install. If it doesn't help then ask any AI to support.    
-> *Linux*: use ```flatpak```  
+> *Linux*: use `flatpak`  
 > *MacOS*: read installation guides carefully  
 
 <p align="right">
@@ -59,14 +59,14 @@ DisplayCAL has a very good official documentation, but saving here fast tips & t
 
 ## Calibration configuration  
 
-Recommendation: turn on ```Options``` -> ```Show Advanced options```  
+Recommendation: turn on `Options` -> `Show Advanced options`  
 
 ### Display & instrument tab
 
-- Choose your ```display```  
-- Check that the ```instrument``` is correctly selected  
-- Select ```Mode``` and ```Correction``` <sup> see below</sup>  
-- Select ```output levels``` (```Full range``` for PC/laptop)  
+- Choose your `display`  
+- Check that the `instrument` is correctly selected  
+- Select `Mode` and `Correction` <sup> see below</sup>  
+- Select `output levels` (`Full range` for PC/laptop)  
 
 #### Mode and corrections
 
@@ -74,12 +74,12 @@ Different logic for different instruments
 
 ##### DataColor SpyderX   
 
-```Mode``` dropdown selects the hardware-level backlight calibration stored inside the sensor's firmware, while the ```Correction``` dropdown should almost always be left at ```Auto (None)``` unless you have a custom matrix file (```.ccmx```) created specifically for your exact monitor and SpyderX unit.  
+`Mode` dropdown selects the hardware-level backlight calibration stored inside the sensor's firmware, while the `Correction` dropdown should almost always be left at `Auto (None)` unless you have a custom matrix file (`.ccmx`) created specifically for your exact monitor and SpyderX unit.  
 
-The SpyderX handles backlight technology matching internally via the ```Mode``` menu.
+The SpyderX handles backlight technology matching internally via the `Mode` menu.
 
-1. The ```Mode``` field (SpyderX backlight presets)
-
+1. The `Mode` field (SpyderX backlight presets)
+   
    | Mode                                               | Backlight technology                                     | When to choose                                                                                                                                                             |
    | -------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
    | Generic                                            | Standard                                                 | Use as a fallback if you are completely unsure of your display's backlight type, or for older standard-gamut displays                                                      |
@@ -87,7 +87,7 @@ The SpyderX handles backlight technology matching internally via the ```Mode``` 
    | LCD PFS Phosphor WLED, RGB LED<br>(Wide Gamut LED) | Potassium Fluorosilicate (PFS / KSF) Phosphor or RGB LED | **Best choice for modern wide-gamut (~95–100% DCI-P3) displays.** Select this for Apple Retina/Studio displays, modern gaming monitors (Nano IPS), and wide-gamut laptops. |
    | LCD GB-r-LED                                       | Green-Blue LED + Red Phosphor                            | Select this for older professional wide-gamut (~99% AdobeRGB) photo-editing monitors (e.g., older Dell UltraSharp UP series, Eizo ColorEdge, BenQ SW, NEC PA).             |
 
-	> **Note:** The SpyderX hardware firmware does **not** include a dedicated native mode for **OLED** or **QD-OLED** panels. For OLED displays, users typically select LCD PFS Phosphor WLED, RGB LED (or Generic) and rely on a custom ```.ccmx``` matrix correction for accuracy.  
+	> **Note:** The SpyderX hardware firmware does **not** include a dedicated native mode for **OLED** or **QD-OLED** panels. For OLED displays, users typically select LCD PFS Phosphor WLED, RGB LED (or Generic) and rely on a custom `.ccmx` matrix correction for accuracy.  
 
 2. The `Correction` field (always set to `Auto (None)`)
    
@@ -101,17 +101,17 @@ The SpyderX handles backlight technology matching internally via the ```Mode``` 
 
 ##### X-Rite/Calibrite
   
-The logic is the exact opposite of the SpyderX: the ```Mode``` field controls sensor timing/refresh synchronization, while the ```Correction``` field is critical for matching your display's backlight spectrum using ```.ccss``` files
+The logic is the exact opposite of the SpyderX: the `Mode` field controls sensor timing/refresh synchronization, while the `Correction` field is critical for matching your display's backlight spectrum using `.ccss` files
 
-1. The ```Mode``` field (sensor timing & refresh sync)
-
+1. The `Mode` field (sensor timing & refresh sync)
+   
    | Mode                 | When to choose                                                                                                                                                                                                                          |
    | -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
    | LCD<br>(generic)     | **Default for almost all modern displays.** Use this for standard LCDs (IPS, VA, TN) as well as **OLED** and **QD-OLED** panels (even though it says "LCD")                                                                             |
    | Refresh<br>(generic) | Use for **pulse-driven or flickering displays** where the image is drawn sequentially or strobed—such as **CRTs, plasma TVs, DLP projectors,** or displays with aggressive **PWM dimming** / black frame insertion (BFI / ULMB) enabled |
 
-2. The ```Correction``` field (spectral corrections ```.ccss``` vs ```.ccmx```)  
-   Because X-Rite/Calibrite sensors store their factory spectral sensitivity curves inside the hardware firmware, ArgyllCMS can combine those curves with **Colorimeter Correction Spectral Samples** (```.ccss```) to accurately profile any display technology.
+2. The `Correction` field (spectral corrections `.ccss` vs `.ccmx`)  
+   Because X-Rite/Calibrite sensors store their factory spectral sensitivity curves inside the hardware firmware, ArgyllCMS can combine those curves with **Colorimeter Correction Spectral Samples** (`.ccss`) to accurately profile any display technology.
    
    - Step 1: Check the online database first for your exact monitor model (or panel model) 
    - Step 2: Fallback to built-in spectral corrections (if your exact monitor is not in the online database). Built-in corrections have user-friendly names so it's easy to choose the correct one.
@@ -127,7 +127,7 @@ The logic is the exact opposite of the SpyderX: the ```Mode``` field controls se
 | White level drift compensation          | Periodically displays a reference white patch during measurements to check if the display's luminance has shifted                                                                                                                                             | When a display or projector experiences significant brightness shifts as it warms up (e.g., older CCFL-backlit LCDs, projectors, or plasma TVs).<br>OLED displays with aggressive ABL (Automatic Brightness Limiter) that cannot be disabled in the service menu.                                                          |
 | Black level drift compensation          | Compensates for thermal drift in the measurement device itself by periodically measuring a black patch                                                                                                                                                        | **Only when using spectrophotometers**                                                                                                                                                                                                                                                                                 |
 | Override minimum display update delay   | Forces a manual wait time (in milliseconds) between the moment DisplayCAL sends a patch color change and when it actually appears on screen. By default, ArgyllCMS automatically measures the output latency (typically around 200 ms) or uses a safe default | Only in rare cases where external hardware sits between the GPU and the display, introducing heavy input lag (e.g., external video processors, LUT boxes, AV receivers, wireless HDMI, or capture cards), which could cause the sensor to read the previous patch instead of the new one                               |
-| Override display settle time multiplier | Multiplies (extends or shortens) the time DisplayCAL waits after a patch appears on screen so the panel pixels or phosphors fully settle into a stable luminance state before taking a reading. ```1.000000``` is the standard default                        | A multiplier **greater than 1** (e.g., ```1.5``` or ```2.0```) is useful for slow-responding displays with noticeable persistence or ghosting (CRTs, plasmas, or slow VA panels with heavy overdrive artifacts) <br> A multiplier **less than 1** is occasionally used to speed up measurements on ultra-fast displays |
+| Override display settle time multiplier | Multiplies (extends or shortens) the time DisplayCAL waits after a patch appears on screen so the panel pixels or phosphors fully settle into a stable luminance state before taking a reading. `1.000000` is the standard default                        | A multiplier **greater than 1** (e.g., `1.5` or `2.0`) is useful for slow-responding displays with noticeable persistence or ghosting (CRTs, plasmas, or slow VA panels with heavy overdrive artifacts) <br> A multiplier **less than 1** is occasionally used to speed up measurements on ultra-fast displays |
 
 <p align="right">
   <a href="#table-of-contents">⬆ Toc</a>
