@@ -1,11 +1,11 @@
 # DisplayCAL tips & tricks     
   
-DisplayCAL provides [comprehensive official documentation](https://displaycal.net/SNAPSHOT_README.html#toc).  
+DisplayCAL provides [comprehensive official documentation](https://displaycal.net/SNAPSHOT_README.html#toc) for the original application.  
 This page collects practical tips and tricks based on hands-on experience.
 
 > [!NOTE]
-> SpyderX-specific information below apply primarily to the SpyderX family.  
-> Other DataСolor Spyder instruments may differ.
+> SpyderX-specific recommendations below apply primarily to the SpyderX family.
+> Other Datacolor Spyder models may differ in supported display types, measurement modes, and correction handling.
 
 ## Table of contents
 
@@ -25,13 +25,13 @@ This page collects practical tips and tricks based on hands-on experience.
 
 ## Download links  
 
-|         Project         |           Status            |                                     Link                                     | Comment                                                                                                                            |
-| :-----------------------: | :---------------------------: | :----------------------------------------------------------------------------: | ---------------------------------------------------------------------------------------------------------------------------------- |
-| **Original DisplayCAL** | Legacy <br> v3.8.9.3, 2019 |                 [Official website](https://displaycal.net/)                  | Still available, but uses an outdated ArgyllCMS download package (v2.1.0). A newer ArgyllCMS version must be installed separately. |
-|  **DisplayCAL-py3 ❤️**  |     Actively maintained     | [Latest release](https://github.com/eoyilmaz/displaycal-py3/releases/latest) | **Recommended for modern systems.** Python 3-based community fork with ongoing development and updated instrument support.         |
-|      **ArgyllCMS**      |           v3.5.0            |                [Official website](https://www.argyllcms.com/)                | Required measurement and profiling engine. Can be downloaded automatically by DisplayCAL-py3 or installed manually.                |
+|         Project         |          Status          |                                     Link                                     | Comment                                                                                                                      |
+| :-----------------------: | :------------------------: | :----------------------------------------------------------------------------: | ---------------------------------------------------------------------------------------------------------------------------- |
+| **Original DisplayCAL** | Legacy<br>v3.8.9.3, 2019 |                 [Official website](https://displaycal.net/)                  | Still available, but uses an outdated ArgyllCMS download package (v2.1.0 mod). A newer version should be installed manually. |
+|  **DisplayCAL-py3 ❤️**  |   Actively maintained    | [Latest release](https://github.com/eoyilmaz/displaycal-py3/releases/latest) | **Recommended for modern systems.** Python 3-based community fork with ongoing development and updated instrument support.   |
+|      **ArgyllCMS**      |     Current: v3.5.0      |                [Official website](https://www.argyllcms.com/)                | Required measurement and profiling engine. Can be downloaded automatically by DisplayCAL-py3 or installed manually.          |
 
-> **Tip:** DisplayCAL-py3 can download a matching ArgyllCMS build automatically, but manual ArgyllCMS installation *strongly* required for *any offline setup* and for the *original DisplayCAL 3.8.9.3*.
+> **Tip:** Manual ArgyllCMS installation is required for any offline setup and strongly recommended when using the original DisplayCAL 3.8.9.3 to avoid its outdated download package.
 
 <p align="right">
   <a href="#table-of-contents">⬆ Toc</a>
@@ -62,41 +62,39 @@ This page collects practical tips and tricks based on hands-on experience.
   <a href="#table-of-contents">⬆ Toc</a>
 </p>
 
-## Calibration configuration  
+## Calibration configuration
 
-DisplayCAL-py3 default (pre-configured) values are ready for optimal calibration and profiling result.  
-But for full options access turn on `Options` -> `Show Advanced options`.  
+DisplayCAL-py3 default settings provide a good starting point for calibration and profiling.  
+For additional configuration options, enable `Options` -> `Show advanced options`.
 
 ### Display & instrument tab
 
-- Choose your `Display`  
-- Check that the `Instrument` is correctly selected  
-- Select `Mode` and `Correction` <sup> see below</sup>  
-- Select `output levels` (`Full range` for PC/laptop)  
+- Select the target `Display`.
+- Check that the correct `Instrument` is selected.
+- Select the appropriate `Mode` and `Correction` (see below).
+- Set `Output levels` to `Auto` by default. For PC monitors, use `Full range` when the entire signal chain is configured for full-range RGB (0–255). Verify the GPU and display input settings, especially when using HDMI.
 
-#### Mode and corrections - Datacolor SpyderX   
+#### Mode and corrections - Datacolor SpyderX
 
-`Mode` dropdown selects the hardware-level backlight calibration stored inside the sensor's firmware, while the `Correction` dropdown should almost always be left at `Auto (None)` unless you have a custom matrix file (`.ccmx`) created specifically for your exact monitor and SpyderX unit.  
+The `Mode` dropdown selects one of four predefined display-type calibration presets supported by the SpyderX driver. Each preset is designed for a specific category of display backlight technology.
 
-The SpyderX handles backlight technology matching internally via the `Mode` menu.
+The `Correction` dropdown should normally remain at `Auto (None)`. SpyderX does not support generic spectral corrections (CCSS). Custom correction matrices (CCMX) can be used when created for the specific display and colorimeter combination using a reference spectrometer.
 
 1. The `Mode` field (SpyderX backlight presets)
    
-   | Mode                                               | Backlight technology                                     | When to choose                                                                                                                                                             |
-   | -------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-   | Generic                                            | Standard                                                 | Use as a fallback if you are completely unsure of your display's backlight type, or for older standard-gamut displays                                                      |
-   | LCD White LED<br>(Standard LED)                    | Blue LED + Yellow Phosphor<br>(typical WLED)             | **Most common choice for standard-gamut (~100% sRGB) displays.** Select this for typical office monitors and standard laptop panels.                                       |
-   | LCD PFS Phosphor WLED, RGB LED<br>(Wide Gamut LED) | Potassium Fluorosilicate (PFS / KSF) Phosphor or RGB LED | **Best choice for modern wide-gamut (~95–100% DCI-P3) displays.** Select this for Apple Retina/Studio displays, modern gaming monitors (Nano IPS), and wide-gamut laptops. |
-   | LCD GB-r-LED                                       | Green-Blue LED + Red Phosphor                            | Select this for older professional wide-gamut (~99% AdobeRGB) photo-editing monitors (e.g., older Dell UltraSharp UP series, Eizo ColorEdge, BenQ SW, NEC PA).             |
+   | Mode                                               | Backlight technology                          | When to choose                                                                                                            |
+   | -------------------------------------------------- | --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+   | Generic                                            | CCFL (Cold Cathode Fluorescent Lamp)          | For older LCD displays with CCFL backlighting. Not a universal fallback for unknown display types.                        |
+   | LCD White LED<br>(Standard LED)                    | Blue LED + Yellow Phosphor (WLED)             | For conventional LCD displays using standard white LED backlighting.                                                      |
+   | LCD PFS Phosphor WLED, RGB LED<br>(Wide Gamut LED) | PFS/KSF phosphor-based WLED or RGB LED        | For wide-gamut LCD displays using these backlight technologies. Commonly found in modern wide-gamut monitors and laptops. |
+   | LCD GB-r-LED                                       | Green and Blue LEDs + Red Phosphor (GB-R LED) | For older professional wide-gamut LCD monitors using GB-R LED backlighting.                                               |
 
-	> **Note:** The SpyderX hardware firmware does **not** include a dedicated native mode for **OLED** or **QD-OLED** panels. For OLED displays, users typically select LCD PFS Phosphor WLED, RGB LED (or Generic) and rely on a custom `.ccmx` matrix correction for accuracy.  
+   > **Note:** SpyderX does not provide dedicated measurement presets for OLED or QD-OLED displays. Using any of the available presets is therefore an approximation. For better accuracy, use a custom `.ccmx` correction created with a reference spectrometer for the specific display and SpyderX combination.
 
-2. The `Correction` field (always set to `Auto (None)`)
+2. The `Correction` field (default: `Auto (None)`)
+
+   Leave this setting at `Auto (None)` unless you have a custom Colorimeter Correction Matrix (`.ccmx`) measured using a reference spectrometer for your specific SpyderX unit and display.
    
-   The SpyderX does not support universal spectral corrections because Datacolor does not expose its raw spectral sensitivity curves to ArgyllCMS.
-
-   **When to change it:** Only if you apply a verified Colorimeter Correction Matrix (`.ccmx`) specifically created for the SpyderX and your exact monitor model.
-
 <p align="right">
   <a href="#table-of-contents">⬆ Toc</a>
 </p>
@@ -107,29 +105,33 @@ The logic is the exact opposite of the SpyderX: the `Mode` field controls sensor
 
 1. The `Mode` field (sensor timing & refresh sync)
    
-   | Mode                 | When to choose                                                                                                                                                                                                                          |
-   | -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-   | LCD<br>(generic)     | **Default for almost all modern displays.** Use this for standard LCDs (IPS, VA, TN) as well as **OLED** and **QD-OLED** panels (even though it says "LCD")                                                                             |
-   | Refresh<br>(generic) | Use for **pulse-driven or flickering displays** where the image is drawn sequentially or strobed—such as **CRTs, plasma TVs, DLP projectors,** or displays with aggressive **PWM dimming** / black frame insertion (BFI / ULMB) enabled |
-
-2. The `Correction` field (spectral corrections `.ccss` vs `.ccmx`)  
-   Because X-Rite/Calibrite sensors store their factory spectral sensitivity curves inside the hardware firmware, ArgyllCMS can combine those curves with **Colorimeter Correction Spectral Samples** (`.ccss`) to accurately profile any display technology.
+   | Mode | When to choose |
+   | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+   | LCD<br>(generic) | **Default for most modern displays.** Use for conventional LCDs (IPS, VA, TN), as well as OLED and QD-OLED panels. |
+   | Refresh<br>(generic) | Intended primarily for **CRT, Plasma, and single-chip DLP displays**, where image updates can interfere with measurement timing. May also help with certain displays exhibiting low-frequency backlight flickering. |
    
-   - Step 1: Check the online database first for your exact monitor model (or panel model) 
-   - Step 2: Fallback to built-in spectral corrections (if your exact monitor is not in the online database). Built-in corrections have user-friendly names so it's easy to choose the correct one.
+2. The `Correction` field (spectral corrections: `.ccss` / `.ccmx`)
+
+   i1Display Pro-based colorimeters store individual spectral sensitivity data in the instrument. ArgyllCMS can combine this data with display spectral samples (`.ccss`) to calculate a correction matching the display's spectral characteristics.
+
+   - Step 1: Check the online colorimeter correction database for a `.ccss` file matching your exact monitor model or panel.
+   - Step 2: If no exact match is available, look for a correction matching the same display technology and backlight type.
+   - Step 3: If no suitable spectral correction is available, use an appropriate built-in correction or leave the setting at `Auto (None)` rather than selecting an unrelated correction.   
+       <br>
+   > **Note:** `.ccmx` files are also supported but contain a correction matrix created for a specific colorimeter and display combination, typically using a reference spectrometer. Unlike `.ccss`, they do not rely on the colorimeter's stored spectral sensitivity data.
 
 <p align="right">
   <a href="#table-of-contents">⬆ Toc</a>
 </p>
 
-#### Other params explanation
+#### Other parameters explanation (use defaults)
 
-| Parameter                               | Purpose                                                                                                                                                                                                                                                       | When to set                                                                                                                                                                                                                                                                                                            |
-|-----------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| White level drift compensation          | Periodically displays a reference white patch during measurements to check if the display's luminance has shifted                                                                                                                                             | When a display or projector experiences significant brightness shifts as it warms up (e.g., older CCFL-backlit LCDs, projectors, or plasma TVs).<br>OLED displays with aggressive ABL (Automatic Brightness Limiter) that cannot be disabled in the service menu.                                                          |
-| Black level drift compensation          | Compensates for thermal drift in the measurement device itself by periodically measuring a black patch                                                                                                                                                        | **Only when using spectrophotometers**                                                                                                                                                                                                                                                                                 |
-| Override minimum display update delay   | Forces a manual wait time (in milliseconds) between the moment DisplayCAL sends a patch color change and when it actually appears on screen. By default, ArgyllCMS automatically measures the output latency (typically around 200 ms) or uses a safe default | Only in rare cases where external hardware sits between the GPU and the display, introducing heavy input lag (e.g., external video processors, LUT boxes, AV receivers, wireless HDMI, or capture cards), which could cause the sensor to read the previous patch instead of the new one                               |
-| Override display settle time multiplier | Multiplies (extends or shortens) the time DisplayCAL waits after a patch appears on screen so the panel pixels or phosphors fully settle into a stable luminance state before taking a reading. `1.000000` is the standard default                        | A multiplier **greater than 1** (e.g., `1.5` or `2.0`) is useful for slow-responding displays with noticeable persistence or ghosting (CRTs, plasmas, or slow VA panels with heavy overdrive artifacts) <br> A multiplier **less than 1** is occasionally used to speed up measurements on ultra-fast displays |
+| Parameter                               | Purpose                                                                                                                                                                                                           | When to set                                                                                                                                                                                                                                                                                                 |
+| --------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| White level drift compensation          | Periodically measures a white reference patch to track and compensate for gradual changes in display luminance during measurements.                                                                               | When a display or projector exhibits noticeable luminance drift during long measurement sessions, for example while warming up. It is not specifically designed to compensate for OLED ABL.                                                                                                                 |
+| Black level drift compensation          | Periodically measures a black patch to compensate for measurement deviations caused by thermal drift in the instrument's black calibration.                                                                       | Mainly for non-temperature-stabilized instruments, such as i1Pro and ColorMunki spectrophotometers. Generally unnecessary for temperature-stabilized colorimeters.                                                                                                                                          |
+| Override minimum display update delay   | Sets a minimum delay between sending a patch color change and its actual appearance on screen. The default is 200 ms. Some instruments automatically measure and adjust this delay during instrument calibration. | Only when the default delay is insufficient, for example with TVs using extensive image processing or external video processing equipment that introduces additional latency.                                                                                                                               |
+| Override display settle time multiplier | Scales the modeled settling time after a new patch appears on screen, allowing additional time for the display to reach a stable luminance. `1.000000` is the default value.                                      | A multiplier **greater than 1** (e.g., `1.5` or `2.0`) can help with displays that require longer settling times, such as CRTs, plasmas, or LCDs with slow response characteristics. A multiplier **less than 1** should only be used when measurements confirm that a shorter settling time is sufficient. |
 
 <p align="right">
   <a href="#table-of-contents">⬆ Toc</a>
