@@ -13,8 +13,8 @@ This page collects practical tips and tricks based on hands-on experience.
 - [Installation steps](#installation-steps)
 - [Calibration configuration](#calibration-configuration)
   - [Display & instrument tab](#display--instrument-tab)
-    - [Datacolor SpyderX](#mode-and-corrections---datacolor-spyderx)
-    - [X-Rite/Calibrite](#mode-and-corrections---x-ritecalibrite)
+    - [Mode and corrections: Datacolor SpyderX](#mode-and-corrections-datacolor-spyderx)
+    - [Mode and corrections: X-Rite/Calibrite](#mode-and-corrections-x-ritecalibrite)
     - [Other parameters explanation (use defaults)](#other-parameters-explanation-use-defaults)
   - [Calibration tab](#calibration-tab)
     - [Calibration speed](#calibration-speed)
@@ -73,7 +73,7 @@ For additional configuration options, enable `Options` -> `Show advanced options
 - Select the appropriate `Mode` and `Correction` (see below).
 - Set `Output levels` to `Auto` by default. For PC monitors, use `Full range` when the entire signal chain is configured for full-range RGB (0–255). Verify the GPU and display input settings, especially when using HDMI.
 
-#### Mode and corrections - Datacolor SpyderX
+#### Mode and corrections: Datacolor SpyderX
 
 The `Mode` dropdown selects one of four predefined display-type calibration presets supported by the SpyderX driver. Each preset is designed for a specific category of display backlight technology.
 
@@ -98,7 +98,7 @@ The `Correction` dropdown should normally remain at `Auto (None)`. SpyderX does 
   <a href="#table-of-contents">⬆ Toc</a>
 </p>
 
-#### Mode and corrections - X-Rite/Calibrite
+#### Mode and corrections: X-Rite/Calibrite
   
 The logic is the exact opposite of the SpyderX: the `Mode` field controls sensor timing/refresh synchronization, while the `Correction` field is critical for matching your display's backlight spectrum using `.ccss` files
 
