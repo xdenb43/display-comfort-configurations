@@ -12,36 +12,43 @@ DisplayCAL has a very good official documentation, but saving here fast tips & t
       - [DataColor SpyderX](#datacolor-spyderx)
       - [X-Rite/Calibrite](#x-ritecalibrite)
     - [Other params explanation](#other-params-explanation)
-	- [Calibration tab](#calibration-tab)
-		- [Calibration speed](#calibration-speed)
-	- [Profiling tab](#profiling-tab)
-		- [Profile type](#profile-type)
-		- [Amount of Patches](#amount-of-patches)
+  - [Calibration tab](#calibration-tab)
+    - [Calibration speed](#calibration-speed)
+  - [Profiling tab](#profiling-tab)
+	- [Profile type](#profile-type)
+	- [Amount of Patches](#amount-of-patches)
 
 ## Download links  
 
-| Repo                           | State                | Link                                         | Comment                                                                                                |
-|--------------------------------|----------------------|----------------------------------------------|--------------------------------------------------------------------------------------------------------|
-| official                       | outdated but working | <https://displaycal.net/>                    | possible to use but need to manually download latest argyll cms and add argyll binaries to system path |
-| python 3 project <sup>❤️</sup> | actively maintained  | <https://github.com/eoyilmaz/displaycal-py3> | best variant for Dec 2026                                                                              |
-| argyll cms                     | actively maintaned   | <https://www.argyllcms.com/>                 | need to be downloaded manually sometimes                                                            |
+| Repo                          | State                   | Link                                         | Comment                                                                                                |
+| ----------------------------- | ----------------------- | -------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| official                      | outdated<br>but working | <https://displaycal.net/>                    | possible to use but need to manually download latest Argyll CMS and add Argyll binaries to system path |
+| python 3 project<sup>❤️</sup> | actively maintained     | <https://github.com/eoyilmaz/displaycal-py3> | best variant for Dec 2026                                                                              |
+| Argyll CMS                    | actively maintaned      | <https://www.argyllcms.com/>                 | need to be downloaded manually sometimes                                                               |                                                             |
 
-> **Tip:** argyll cms manual download required for official version or for offline installation
+> **Tip:** Argyll CMS manual download required for official version or for offline installation
+
+<p align="right">
+  <a href="#table-of-contents">⬆ Toc</a>
+</p>
 
 ## Installation steps  
 
 - Download and install
 - Add ArgyllCMS: ```File``` -> ```Locate ArgyllCMS executables```   
-	- either download argyllcms automatically and that's all  
-	- or point already downloaded location (try to omit ```spaces``` in dir names)   
+	- **either** download argyllcms automatically and that's all  
+	- **or** point already downloaded location (try to omit ```spaces``` in dir names)   
 - Connect device:
-	- for SpyderX: install USB drivers and check DeviceManeger uses Argyll driver, not SpyderX native driver
-	- for Calibrite/X-Rite: allow DisplaCAL to auto-detect device using ```Tools``` -> ```Dedect display device and instruments```  
+	- **SpyderX**: install Argyll USB drivers and check DeviceManager uses Argyll driver, not SpyderX native driver
+	- **X-Rite/Calibrite**: allow DisplayCAL to auto-detect device using ```Tools``` -> ```Detect display device and instruments```  
 
-**Troubleshooting:**  
-It's known there could be some errors with python 3 project version during calibration process. 
-Windows: if any error is seen first time then do not loose a time for troubleshooting, just try clean install. If it doesn't help - ask any AI to support.  
-Linux: use ```flatpak``` 
+> [!IMPORTANT]
+> there could be some errors with python 3 project version during calibration process.
+>
+> **Troubleshooting**:  
+> *Windows*: if any error is seen first time then try clean install. If it doesn't help then ask any AI to support.    
+> *Linux*: use ```flatpak```  
+> *MacOS*: read installation guides carefully  
 
 <p align="right">
   <a href="#table-of-contents">⬆ Toc</a>
@@ -53,10 +60,10 @@ Recomendation: turn on ```Options``` -> ```Show Advanced options```
 
 ### Display & instrument tab
 
-- Choose your Display  
-- Check instrument is currectly selected  
-- Select Mode and Correction <sup>see below</sup>  
-- Select output levels (```Full range``` for PC/laptop)  
+- Choose your ```display```  
+- Check ```instrument``` is currectly selected  
+- Select ```Mode``` and ```Correction``` <sup>see below</sup>  
+- Select ```output levels``` (```Full range``` for PC/laptop)  
 
 #### Mode and corrections
 
@@ -64,10 +71,12 @@ Different logic for different instruments
 
 ##### DataColor SpyderX   
 
-```Mode``` dropdown selects the hardware-level backlight calibration stored inside the sensor's firmware, while the ```Correction``` dropdown should almost always be left at Auto (None) unless you have a custom matrix file (```.ccmx```) created specifically for your exact monitor and SpyderX unit
-The SpyderX handles backlight technology matching internally via the Mode menu.
+```Mode``` dropdown selects the hardware-level backlight calibration stored inside the sensor's firmware, while the ```Correction``` dropdown should almost always be left at ```Auto (None)``` unless you have a custom matrix file (```.ccmx```) created specifically for your exact monitor and SpyderX unit.  
+
+The SpyderX handles backlight technology matching internally via the ```Mode``` menu.
 
 1. The ```Mode``` field (SpyderX backlight presets)
+
 | Mode                                               | Backlight technology                                     | When to choose                                                                                                                                                          |
 | -------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Generic                                            | Standard                                                 | Use as a fallback if you are completely unsure of your display's backlight type, or for older standard-gamut displays                                                      |
@@ -75,9 +84,10 @@ The SpyderX handles backlight technology matching internally via the Mode menu.
 | LCD PFS Phosphor WLED, RGB LED<br>(Wide Gamut LED) | Potassium Fluorosilicate (PFS / KSF) Phosphor or RGB LED | **Best choice for modern wide-gamut (~95–100% DCI-P3) displays.** Select this for Apple Retina/Studio displays, modern gaming monitors (Nano IPS), and wide-gamut laptops. |
 | LCD GB-r-LED                                       | Green-Blue LED + Red Phosphor                            | Select this for older professional wide-gamut (~99% AdobeRGB) photo-editing monitors (e.g., older Dell UltraSharp UP series, Eizo ColorEdge, BenQ SW, NEC PA).             |
 
-[!NOTE] The SpyderX hardware firmware does **not** include a dedicated native mode for **OLED** or **QD-OLED** panels. For OLED displays, users typically select LCD PFS Phosphor WLED, RGB LED (or Generic) and rely on a custom .ccmx matrix correction for accuracy.  
+> [!NOTE] 
+> The SpyderX hardware firmware does **not** include a dedicated native mode for **OLED** or **QD-OLED** panels. For OLED displays, users typically select LCD PFS Phosphor WLED, RGB LED (or Generic) and rely on a custom ```.ccmx``` matrix correction for accuracy.  
 
-2. The ```correction``` field always set ```Auto (none)```
+2. The ```correction``` field always set ```Auto (none)```  
 The SpyderX does not support universal spectral corrections (```.ccss``` files) because Datacolor does not expose the sensor's raw spectral sensitivity curves to ArgyllCMS.
 Selecting ```.ccss``` files from the online database is either disabled or ineffective for the SpyderX.
 
@@ -92,6 +102,7 @@ Selecting ```.ccss``` files from the online database is either disabled or ineff
 The logic is the exact opposite of the SpyderX: the ```Mode``` field controls sensor timing/refresh synchronization, while the ```Correction``` field is critical for matching your display's backlight spectrum using ```.ccss``` files
 
 1. The ```Mode``` field (sensor timing & refresh sync)
+
 | Mode                 | When to choose                                                                                                                                                                                                                          |
 | -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | LCD<br>(generic)     | **Default for almost all modern displays.** Use this for standard LCDs (IPS, VA, TN) as well as **OLED** and **QD-OLED** panels (even though it says "LCD")                                                                             |
@@ -125,13 +136,15 @@ Because X-Rite/Calibrite sensors store their factory spectral sensitivity curves
 
 The **Calibration speed** slider controls the number of grayscale calibration passes and patches measured to build the 1D video card LUT (VCGT) before profiling begins. More passes yield smoother grayscale transitions (reducing color banding) at the cost of extra measurement time.
 
-| Calibration Speed      | Patches / Passes          | Colorimeters | Spectrophotometers | When to Choose It                                                                                                                                                               |
-| ---------------------- | ------------------------- | ------------ | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Very fast**          | ~12–16 patches (1 pass)   | ~1–2 min     | ~3–5 min           | Quick sanity checks, rough tests, or profiling displays with near-perfect factory grayscale tracking.                                                                           |
-| **Fast**               | ~24–32 patches (2 passes) | ~2–3 min     | ~5–8 min           | Good for modern, well-behaved displays (e.g., Apple Retina, factory-calibrated monitors) or slow spectrophotometers.                                                            |
-| **Medium** *(Default)* | ~48–64 patches (3 passes) | ~3–5 min     | ~10–15 min         | **Recommended sweet spot for most setups.** Balances high grayscale accuracy with reasonable measurement time.                                                                  |
-| **Slow**               | ~96 patches (4 passes)    | ~6–10 min    | ~20–30 min         | Recommended for displays with visible grayscale tinting, non-linear gamma, or cheaper panels needing heavier VCGT correction.                                                   |
-| **Very slow**          | ~192+ patches (5+ passes) | ~12–20 min   | ~40–60+ min        | Only for problematic displays with severe tonal jumps/banding, or when creating critical reference profiles (not recommended for slow spectrophotometers due to thermal drift). |
+
+| Calibration Speed    | Patches / Passes          | Colorimeters | Spectrophotometers | When to Choose It                                                                                                                                            |
+| :-------------------- | :------------------------- | :------------ | :------------------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Very fast**        | ~12–16 patches (1 pass)   | ~1–2 min     | ~3–5 min           | Quick sanity checks, rough tests, or profiling displays with near-perfect factory grayscale tracking.                                                        |
+| **Fast** *(Default)* | ~24–32 patches (2 passes) | ~2–3 min     | ~5–8 min           | **Recommended default for most setups.** Cuts calibration time in half compared to Medium with negligible accuracy difference (< 0.2 ΔE) on modern displays. |
+| **Medium**           | ~48–64 patches (3 passes) | ~3–5 min     | ~10–15 min         | Good step up for displays with noticeable factory grayscale tinting, non-linear gamma, or when using a `Single curve + matrix` profile.                      |
+| **Slow**             | ~96 patches (4 passes)    | ~6–10 min    | ~20–30 min         | Recommended for problematic panels needing heavier VCGT correction or when chasing maximum grayscale accuracy.                                               |
+| **Very slow**        | ~192+ patches (5+ passes) | ~12–20 min   | ~40–60+ min        | Only for displays with severe tonal jumps/banding, or critical reference profiles (not recommended for slow spectrophotometers due to thermal drift).        |
+
 
 > **Tip:** Calibration speed **only affects grayscale calibration (white balance and gamma)**—it does not change the accuracy of the final ICC color profile, which is determined by the patch count on the **Profiling** tab.
 
