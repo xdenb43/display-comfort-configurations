@@ -78,6 +78,10 @@ Official product page: <https://hp.it-shop.bg/uploaded/2/6/ProBook-450-G7-QS.pdf
 |         DCI-P3         |           ~ 39%            |               42.17%                |
 |       Adobe-RGB        |             -              |               41.01%                |
 
+<p align="right">
+  <a href="#table-of-contents">⬆ Toc</a>
+</p>
+
 ### Brightness response curve
 
 Post-calibration measurement with [ArgyllCMS/spotread](https://www.argyllcms.com/doc/spotread.html)
