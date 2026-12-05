@@ -19,7 +19,7 @@ Official product page: <https://hp.it-shop.bg/uploaded/2/6/ProBook-450-G7-QS.pdf
 - [Calibration results](#calibration-results)
   - [Gamut coverage](#gamut-coverage)
   - [Brightness response curve](#brightness-response-curve)
-  - [Downloads](#downloads)
+- [Downloads](#downloads)
 
 ## Display specifications  
 
@@ -115,7 +115,7 @@ Post-calibration measurement with [ArgyllCMS/spotread](https://www.argyllcms.com
   <a href="#table-of-contents">⬆ Toc</a>
 </p>
 
-### Downloads
+## Downloads
 
 1. [ICC profile](https://xdenb43.github.io/display-comfort-configurations/laptops/hp-probook-450-g7/BOE0852_D6500_2.2_F-S_XYZLUT_MTX.icm)  
 2. [Verification report (HTML)](https://xdenb43.github.io/display-comfort-configurations/laptops/hp-probook-450-g7/Measurement_Report_BOE0852.html)  
