@@ -4,7 +4,7 @@
 
 15.6-inch 16:9 IPS display with a **BOE0852** panel and standard White LED backlight.
 
-Calibration optimized for visual comfort using Calibrite Display Pro HL and DisplayCAL-py3.
+Calibration objective: comfortable everyday use with reduced eye strain during prolonged use, targeting the sRGB color space.
 
 Official product page: <https://hp.it-shop.bg/uploaded/2/6/ProBook-450-G7-QS.pdf>
 
@@ -18,10 +18,7 @@ Official product page: <https://hp.it-shop.bg/uploaded/2/6/ProBook-450-G7-QS.pdf
   - [Color characteristics](#color-characteristics)
 - [Calibration](#calibration)
   - [Environment and targets](#environment-and-targets)
-  - [OSD settings](#osd-settings)
 - [Downloads](#downloads)
-  - [ICC/ICM profile](#iccicm-profile)
-  - [Reports](#reports)
 - [Brightness response curve](#brightness-response-curve)
 
 ## Specifications  
@@ -59,8 +56,6 @@ Official product page: <https://hp.it-shop.bg/uploaded/2/6/ProBook-450-G7-QS.pdf
 
 ## Calibration  
 
-Calibration objective: **Visual comfort with reduced eye strain during prolonged use.**  
-
 ### Environment and targets
 
 **Calibration environment**
@@ -68,7 +63,7 @@ Calibration objective: **Visual comfort with reduced eye strain during prolonged
 | Parameter        | Value                                    |
 | ---------------- | ---------------------------------------- |
 | Calibration date | 2026-12-05 (YYYY-MM-DD)                  |
-| Instrument       | Calibrite Display Pro HL Rev. D          |
+| Instrument       | Calibrite Display PRO HL rev. D          |
 | Software         | DisplayCal-py3 3.9.19<br>ArgyllCMS 3.5.0 |
 
 **Calibration target**
@@ -80,7 +75,7 @@ Calibration objective: **Visual comfort with reduced eye strain during prolonged
 | Target white level | as measured  |
 | Target gamma       | 2.2          |
 
-> Note: calibration was performed with the display brightness preset to `74%`, resulting in a measured luminance of approximately `120 cd/m²`.
+> **Note:** calibration done with brightness preset to `74%`, resulting in a measured luminance of approx. `120 cd/m²`.
 
 <p align="right">
   <a href="#table-of-contents">⬆ Toc</a>
@@ -119,10 +114,10 @@ Post-calibration measurement with [ArgyllCMS/spotread](https://www.argyllcms.com
 |         30         |        29         |
 |         40         |        42         |
 |         50         |        60         |
-|        `60`        |       `78`        |
-|        `70`        |       `102`       |
-|        `80`        |       `135`       |
-|        `86`        |       `160`       |
+|      -> 60 <-      |     -> 78 <-      |
+|      -> 70 <-      |     -> 102 <-     |
+|      -> 80 <-      |     -> 135 <-     |
+|      -> 86 <-      |     -> 160 <-     |
 |         90         |        177        |
 |        100         |        235        |
 
