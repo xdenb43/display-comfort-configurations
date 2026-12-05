@@ -55,7 +55,7 @@ Official product page: <https://hp.it-shop.bg/uploaded/2/6/ProBook-450-G7-QS.pdf
 
 | Parameter          | Value        |
 | ------------------ | ------------ |
-| Preset             | Office & Web |
+| Preset             | Office & web |
 | Target white point | D65 (6500 K) |
 | Target white level | as measured  |
 | Target gamma       | 2.2          |
