@@ -1,10 +1,10 @@
-<!-- PAGE_STATUS: OK -->
+<!-- PAGE_STATUS: DRAFT -->
 
 # HP ProBook 450 G7    
 
 15.6-inch 16:9 IPS display with a **BOE0852** panel and standard White LED backlight.
 
-Calibration optimized for visual comfort using Spyder X and DisplayCAL.
+Calibration optimized for visual comfort using Calibrite Display Pro HL and DisplayCAL-py3.
 
 Official product page: <https://hp.it-shop.bg/uploaded/2/6/ProBook-450-G7-QS.pdf>
 
@@ -39,19 +39,18 @@ Official product page: <https://hp.it-shop.bg/uploaded/2/6/ProBook-450-G7-QS.pdf
 | Viewing angle(H/V) | 178°(H)/178°(V)  |
 | Response time      | ~21 ms           |
 
-
 ### Color characteristics  
 
 **Gamut coverage**
 |      Color gamut       | Declared/known<br>coverage | Calibrated and measured<br>coverage |
 | :--------------------: | :------------------------: | :---------------------------------: |
 | Wide color gamut (WDC) |             -              |                  -                  |
-|          sRGB          |           ~ 58%            |               61.66%                |
+|          sRGB          |           ~ 58%            |               59.01%                |
 |          NTSC          |           ~ 43%            |                  -                  |
-|         DCI-P3         |           ~ 39%            |               43.99%                |
-|       Adobe-RGB        |             -              |               42.79%                |
+|         DCI-P3         |           ~ 39%            |               42.17%                |
+|       Adobe-RGB        |             -              |               41.01%                |
    
-**Color depth:** 8 bit    
+**Color depth:** `6-bit + FRC`    
 
 <p align="right">
   <a href="#table-of-contents">⬆ Toc</a>
@@ -65,31 +64,33 @@ Calibration objective: **Visual comfort with reduced eye strain during prolonged
 ### Environment and targets
 
 **Calibration environment**
-| Parameter        | Value                                 |
-| ---------------- | ------------------------------------- |
-| Calibration date | 2026-09-03 (YYYY-MM-DD)               |
-| Instrument       | Spyder X                              |
-| Software         | DisplayCal 3.8.9.3<br>ArgyllCMS 3.5.0 |
 
+| Parameter        | Value                                    |
+| ---------------- | ---------------------------------------- |
+| Calibration date | 2026-12-05 (YYYY-MM-DD)                  |
+| Instrument       | Calibrite Display Pro HL Rev. D          |
+| Software         | DisplayCal-py3 3.9.19<br>ArgyllCMS 3.5.0 |
 
 **Calibration target**
-| Parameter          | Value              |
-| ------------------ | ------------------ |
-| Target white point | D65 (6500 K)       |
-| Target gamma       | 2.2                |
+
+| Parameter          | Value        |
+| ------------------ | ------------ |
+| Preset             | Office & Web |
+| Target white point | D65 (6500 K) |
+| Target white level | as measured  |
+| Target gamma       | 2.2          |
+
+> Note: calibration was performed with the display brightness preset to `74%`, resulting in a measured luminance of approximately `120 cd/m²`.
 
 <p align="right">
   <a href="#table-of-contents">⬆ Toc</a>
 </p>
 
+
 ## Downloads
 
-### ICC/ICM profile
-- [ICC profile](https://xdenb43.github.io/display-comfort-configurations/laptops/hp-probook-450-g7/BOE0852_D6500_2.2_M-S_XYZLUT_MTX.icm)
-
-### Reports  
-- [Verification report (HTML)](https://xdenb43.github.io/display-comfort-configurations/laptops/hp-probook-450-g7/Measurement_Report_BOE0852.html)
-- [Verification report (PDF)](Measurement_Report_BOE0852.pdf)
+1. [ICC profile](https://xdenb43.github.io/display-comfort-configurations/laptops/hp-probook-450-g7/BOE0852_D6500_2.2_F-S_XYZLUT_MTX.icm)  
+2. [Verification report (HTML)](https://xdenb43.github.io/display-comfort-configurations/laptops/hp-probook-450-g7/Measurement_Report_BOE0852.html)  
 
 <p align="right">
   <a href="#table-of-contents">⬆ Toc</a>
@@ -103,29 +104,27 @@ Post-calibration measurement with [ArgyllCMS/spotread](https://www.argyllcms.com
 > [!NOTE]
 > Recommended luminance levels:
 >
-> - Night: 80–100 cd/m²
-> - Evening: 100–120 cd/m²
-> - Daylight: 120–140 cd/m²
-> - Bright daylight: 140–160 cd/m²
+> - Night: `80–100` cd/m²
+> - Evening: `100–120` cd/m²
+> - Daylight: `120–140` cd/m²
+> - Bright daylight: `140–160` cd/m²
 
 ![Brightness vs. Luminance](brightness_vs_luminance_BOE0852.png) 
 
 | OSD Brightness (%) | Luminance (cd/m²) |
 | :----------------: | :---------------: |
-|         0          |        11         |
-|         10         |        17         |
-|         20         |        23         |
-|         30         |        32         |
-|         40         |        47         |
-|         50         |        66         |
-|         60         |        87         |
-|      -> 65 <-      |     -> 100 <-     |
-|         70         |        114        |
-|      -> 72 <-      |     -> 120 <-     |
-|      -> 78 <-      |     -> 142 <-     |
-|         80         |        150        |
-|         90         |        198        |
-|        100         |        244        |
+|         0          |        10         |
+|         10         |        15         |
+|         20         |        20         |
+|         30         |        29         |
+|         40         |        42         |
+|         50         |        60         |
+|        `60`        |       `78`        |
+|        `70`        |       `102`       |
+|        `80`        |       `135`       |
+|        `86`        |       `160`       |
+|         90         |        177        |
+|        100         |        235        |
 
 <p align="right">
   <a href="#table-of-contents">⬆ Toc</a>
