@@ -14,14 +14,14 @@ Official product page: <https://hp.it-shop.bg/uploaded/2/6/ProBook-450-G7-QS.pdf
 
 ## Table of contents
 
-- [Specifications](#specifications)
-  - [Color characteristics](#color-characteristics)
-- [Calibration](#calibration)
-  - [Environment and targets](#environment-and-targets)
-- [Downloads](#downloads)
-- [Brightness response curve](#brightness-response-curve)
+- [Display specifications](#display-specifications)
+- [Calibration environment and targets](#calibration-environment-and-targets)
+- [Calibration results](#calibration-results)
+  - [Gamut coverage](#gamut-coverage)
+  - [Brightness response curve](#brightness-response-curve)
+  - [Downloads](#downloads)
 
-## Specifications  
+## Display specifications  
 
 | Parameter          | Value            |
 | ------------------ | ---------------- |
@@ -35,30 +35,15 @@ Official product page: <https://hp.it-shop.bg/uploaded/2/6/ProBook-450-G7-QS.pdf
 | Contrast ratio     | ~900:1           |
 | Viewing angle(H/V) | 178°(H)/178°(V)  |
 | Response time      | ~21 ms           |
-
-### Color characteristics  
-
-**Gamut coverage**
-|      Color gamut       | Declared/known<br>coverage | Calibrated and measured<br>coverage |
-| :--------------------: | :------------------------: | :---------------------------------: |
-| Wide color gamut (WDC) |             -              |                  -                  |
-|          sRGB          |           ~ 58%            |               59.01%                |
-|          NTSC          |           ~ 43%            |                  -                  |
-|         DCI-P3         |           ~ 39%            |               42.17%                |
-|       Adobe-RGB        |             -              |               41.01%                |
-   
-**Color depth:** `6-bit + FRC`    
+| Color depth        | 6-bit + FRC      |
 
 <p align="right">
   <a href="#table-of-contents">⬆ Toc</a>
 </p>
 
+## Calibration environment and targets
 
-## Calibration  
-
-### Environment and targets
-
-**Calibration environment**
+### Calibration environment
 
 | Parameter        | Value                                    |
 | ---------------- | ---------------------------------------- |
@@ -66,7 +51,7 @@ Official product page: <https://hp.it-shop.bg/uploaded/2/6/ProBook-450-G7-QS.pdf
 | Instrument       | Calibrite Display PRO HL rev. D          |
 | Software         | DisplayCal-py3 3.9.19<br>ArgyllCMS 3.5.0 |
 
-**Calibration target**
+### Calibration target
 
 | Parameter          | Value        |
 | ------------------ | ------------ |
@@ -75,24 +60,25 @@ Official product page: <https://hp.it-shop.bg/uploaded/2/6/ProBook-450-G7-QS.pdf
 | Target white level | as measured  |
 | Target gamma       | 2.2          |
 
-> **Note:** calibration done with brightness preset to `74%`, resulting in a measured luminance of approx. `120 cd/m²`.
+> **Note:** calibration done with display brightness preset to `74%`, resulting in a measured luminance of approx. `120 cd/m²`.
 
 <p align="right">
   <a href="#table-of-contents">⬆ Toc</a>
 </p>
 
+## Calibration results  
 
-## Downloads
+### Gamut coverage  
 
-1. [ICC profile](https://xdenb43.github.io/display-comfort-configurations/laptops/hp-probook-450-g7/BOE0852_D6500_2.2_F-S_XYZLUT_MTX.icm)  
-2. [Verification report (HTML)](https://xdenb43.github.io/display-comfort-configurations/laptops/hp-probook-450-g7/Measurement_Report_BOE0852.html)  
+|      Color gamut       | Declared/known<br>coverage | Calibrated and measured<br>coverage |
+| :--------------------: | :------------------------: | :---------------------------------: |
+| Wide color gamut (WDC) |             -              |                  -                  |
+|          sRGB          |           ~ 58%            |               59.01%                |
+|          NTSC          |           ~ 43%            |                  -                  |
+|         DCI-P3         |           ~ 39%            |               42.17%                |
+|       Adobe-RGB        |             -              |               41.01%                |
 
-<p align="right">
-  <a href="#table-of-contents">⬆ Toc</a>
-</p>
-
-
-## Brightness response curve
+### Brightness response curve
 
 Post-calibration measurement with [ArgyllCMS/spotread](https://www.argyllcms.com/doc/spotread.html)
 
@@ -120,6 +106,15 @@ Post-calibration measurement with [ArgyllCMS/spotread](https://www.argyllcms.com
 |      -> 86 <-      |     -> 160 <-     |
 |         90         |        177        |
 |        100         |        235        |
+
+<p align="right">
+  <a href="#table-of-contents">⬆ Toc</a>
+</p>
+
+### Downloads
+
+1. [ICC profile](https://xdenb43.github.io/display-comfort-configurations/laptops/hp-probook-450-g7/BOE0852_D6500_2.2_F-S_XYZLUT_MTX.icm)  
+2. [Verification report (HTML)](https://xdenb43.github.io/display-comfort-configurations/laptops/hp-probook-450-g7/Measurement_Report_BOE0852.html)  
 
 <p align="right">
   <a href="#table-of-contents">⬆ Toc</a>
