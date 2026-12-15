@@ -27,7 +27,7 @@ Official product page: <https://www.benq.com/en-us/monitor/gaming/ex3210u.html>
 - [Downloads](#downloads)
 
 
-## Specifications  
+## Display specifications  
 
 | Parameter           | Value                                       |
 | ------------------- | ------------------------------------------- |
