@@ -7,7 +7,7 @@
 Calibration objective: **comfortable everyday use with reduced eye strain during prolonged use, targeting the sRGB color space.**
 
 > [!IMPORTANT]  
-> Color gamut clamp to sRGB strongly required!
+> Color gamut clamp to sRGB strongly required!   
 > TODO: add link
 
 Official product page: <https://www.benq.com/en-us/monitor/gaming/ex3210u.html>
@@ -45,6 +45,10 @@ Official product page: <https://www.benq.com/en-us/monitor/gaming/ex3210u.html>
 | Response time       | MPRT 1 ms / GtG 2 ms                        |
 | Color depth         | 10 bit (8 bit + FRC)                        |
 
+<p align="right">
+  <a href="#table-of-contents">⬆ Toc</a>
+</p>
+
 
 ## Calibration environment and targets
 
@@ -72,24 +76,24 @@ Official product page: <https://www.benq.com/en-us/monitor/gaming/ex3210u.html>
 
 ## OSD settings  
     
-- Input: DisplayPort  
-- Refresh rate: 120 Hz  
-- HDR: OFF  
-- Brightness: 13  
-- Color vibrance: 10  
-- Light tuner: 0  
-- Contrast: 50  
-- Sharpness: 5  
-- B.I.+: OFF  
-- Gamma: 3  
+- Input: `DisplayPort`  
+- Refresh rate: `120 Hz`  
+- HDR: `OFF`  
+- Brightness: `13`  
+- Color vibrance: `10`  
+- Light tuner: `0`  
+- Contrast: `50`  
+- Sharpness: `5`  
+- B.I.+: `OFF`  
+- Gamma: `3`  
 - Color Temperature:  
-    - Red: 94  
-    - Green: 96   
-    - Blue: 100  
-- AMA: 0  
-- BlurReduction: OFF  
-- Eye care: everything OFF (zero values)  
-- RGB PC Range: RGB (0-255)  
+    - Red: `94`  
+    - Green: `96`   
+    - Blue: `100`  
+- AMA: `0`  
+- BlurReduction: `OFF`  
+- Eye care: everything `OFF` (zero values)  
+- RGB PC Range: `RGB (0-255)`  
 
 <p align="right">
   <a href="#table-of-contents">⬆ Toc</a>
@@ -100,13 +104,13 @@ Official product page: <https://www.benq.com/en-us/monitor/gaming/ex3210u.html>
 
 ### Gamut coverage  
 
-|      Color gamut       | Declared/known<br>coverage | Calibrated and measured<br>coverage |
-| :--------------------: | :------------------------: | :---------------------------------: |
-| Wide color gamut (WCG) |     :heavy_check_mark:     |         :heavy_check_mark:          |
-|          sRGB          |           ~100%            |               99.56%                |
-|          NTSC          |             -              |                  -                  |
-|         DCI-P3         |            98%             |               93.40%                |
-|       Adobe-RGB        |            99%             |               99.49%                |
+|      Color gamut       | Declared/known<br>coverage | Measured coverage  |
+| :--------------------: | :------------------------: | :----------------: |
+| Wide color gamut (WCG) |     :heavy_check_mark:     | :heavy_check_mark: |
+|          sRGB          |           ~100%            |       99.56%       |
+|          NTSC          |             -              |         -          |
+|         DCI-P3         |            98%             |       93.40%       |
+|       Adobe-RGB        |            99%             |       99.49%       |
 
 <p align="right">
   <a href="#table-of-contents">⬆ Toc</a>
@@ -115,6 +119,11 @@ Official product page: <https://www.benq.com/en-us/monitor/gaming/ex3210u.html>
 ### Brightness response curve
 
 Post-calibration measurement with [ArgyllCMS/spotread](https://www.argyllcms.com/doc/spotread.html)
+
+> [!WARNING]    
+> Values exceeding the manufacturer's specified SDR brightness of `300` cd/m² should be considered provisional.  
+> The monitor was operating in Custom mode with HDR and B.I.+ disabled.  
+> Further verification is required to establish the accuracy of the upper brightness range.  
 
 > [!NOTE]
 > Recommended luminance levels:
@@ -145,11 +154,6 @@ Post-calibration measurement with [ArgyllCMS/spotread](https://www.argyllcms.com
 |         90         |        429        |
 |        100         |        467        |
 
-> **Note:** 
-> - Values exceeding the manufacturer's specified SDR brightness of `300` cd/m² should be considered provisional.  
-> - The monitor was operating in Custom mode with HDR and B.I.+ disabled.  
-> - Further verification is required to establish the accuracy of the upper brightness range.  
-
 <p align="right">
   <a href="#table-of-contents">⬆ Toc</a>
 </p>
@@ -157,7 +161,7 @@ Post-calibration measurement with [ArgyllCMS/spotread](https://www.argyllcms.com
 ## Downloads
 
 > [!IMPORTANT]  
-> The ICC profile was created using the [OSD settings listed above](#osd-settings).  
+> The ICC profile was created with native display color space using the [OSD settings](#osd-settings) listed above.  
 > Different monitor settings (brightness, RGB gain, contrast, etc.) may reduce color accuracy.  
 
 1. [ICC profile](https://xdenb43.github.io/display-comfort-configurations/monitors/benq-ex3210u/EX3210U_120cdm2_D6500_2.2_F-S_XYZLUT_MTX.icm)  
