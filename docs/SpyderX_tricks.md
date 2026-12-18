@@ -6,13 +6,12 @@ Using DisplayCAL removes these software limitations and provides significantly m
 
 ## Table of contents
 
-- [SpyderX built-in display technology modes](#spyderx-built-in-display-technology-modes)
-- [SpyderX with different display types](#spyderx-with-different-display-types)
-- [Very fast display calibration feasibility test](#very-fast-display-calibration-feasibility-test)
+- [Built-in display technology modes](#built-in-display-technology-modes)
+- [Behavior with different display types](#behavior-with-different-display-types)
+- [Display calibration feasibility test](#display-calibration-feasibility-test)
 - [Budget laptop and desktop panels](#budget-laptop-and-desktop-panels)
-  - [Optimal DisplayCAL settings for budget panels](#optimal-displaycal-settings-for-budget-panels)
 
-## SpyderX built-in display technology modes
+## Built-in display technology modes
 
 The SpyderX supports **4 built-in spectral measurement modes**:
 
@@ -25,7 +24,7 @@ The SpyderX supports **4 built-in spectral measurement modes**:
 
 > [!IMPORTANT]
 > These are predefined instrument measurement modes, not interchangeable spectral corrections (CCMX).  
-> SpyderX has no dedicated OLED or Mini-LED mode.
+> **SpyderX has no dedicated OLED or Mini-LED mode.**
 
 Sources:
 - [ArgyllCMS — SpyderX instrument modes](https://www.argyllcms.com/doc/instruments.html)
@@ -35,7 +34,7 @@ Sources:
   <a href="#table-of-contents">⬆ Toc</a>
 </p>
 
-## SpyderX with different display types
+## Behavior with different display types
 
 | **Display / panel type**                                                                                            | **Spectral characteristics**                                                                           | **SpyderX measurement bias (without CCMX)**                                                                                       | **Workaround without a reference instrument**                                                                                                       |
 | ------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -48,7 +47,7 @@ Sources:
   <a href="#table-of-contents">⬆ Toc</a>
 </p>
 
-## Very fast display calibration feasibility test
+## Display calibration feasibility test
 
 1. **Visual inspection** (no instrument):  
     - White should look **neutral** or **slightly cool (bluish)**, but never strongly cyan.  
@@ -57,7 +56,7 @@ Sources:
     - **Green (G) or red + green (yellow) are significantly below** the others, while the display does not look purple: **SpyderX will likely introduce a green/yellow cast**.  
 
 > [!CAUTION]  
-> If any display without hardware RGB controls (laptop/desktop) shows an RGB channel deviation exceeding **10–15%** in DisplayCAL, 
+> If any laptop or desktop display without hardware RGB controls shows an RGB channel deviation exceeding **10–15%** in DisplayCAL, 
 > while the screen does not look visibly tinted, **never calibrate SpyderX to a 6500K white point**.
 > Set `Whitepoint` to `As measured` instead: SpyderX will calibrate gamma and contrast without introducing an unwanted white-point shift.
 
@@ -67,12 +66,9 @@ Sources:
 
 ## Budget laptop and desktop panels  
 
-**For budget 6-bit panels such as the BOE0852, an optimal SpyderX profile can be created in just 5 minutes using the following settings: Whitepoint — “As measured”, Gamma — “2.2 (Relative)”, Calibration Speed — “Medium”, and Profile Type — “Single curve + matrix”.**
+The more demanding settings typically used for high-end monitors (6500K target white point, 3D LUT / XYZ LUT, and slow calibration) can actually **produce worse results on budget panels**. They may distort the white balance and introduce visible banding in grayscale gradients.
 
-The more demanding settings typically used for high-end monitors (6500K target white point, 3D LUT / XYZ LUT, and slow calibration) can actually produce worse results on budget laptop panels. They may distort the white balance and introduce visible banding in grayscale gradients.
-
-### Optimal DisplayCAL settings for budget panels
-
+**Optimal DisplayCAL settings for budget panels:**  
 - **Display & instrument** tab:  
   - **Mode:** `LCD White LED`  
   - **Correction:** `None` if no accurate .ccmx  
@@ -82,15 +78,17 @@ The more demanding settings typically used for high-end monitors (6500K target w
   - **Interactive display adjustment:** `disabled`. 
   - **Whitepoint:** `As measured`
   - **White level:** `As measured`
-    > Try to use comfort brightness value, usually 40-60% but some budget panels are stable only in 60+% brightness range
+    > Try to use comfort brightness value, usually 40-60%, but some budget panels are stable only in 60+% brightness range
   - **Tone curve:** `Gamma 2.2`, `Relative` or `sRGB`.
      > On displays with ~800:1 contrast, **Absolute** gamma can crush dark gray tones into black, losing shadow detail. **Relative** gamma (L's default for Gamma 2.2) gently lifts near-black levels (0–10% gray), preserving shadow detail on budget panels.
   - **Calibration speed:** `Medium`
     > On 6-bit + FRC panels, High or Very High calibration speed may pick up temporal dithering noise, producing jagged GPU calibration curves and visible banding in skies and shadows. Medium offers the best balance, with measurements taking approximately 3–4 minutes.
 - **Profiling** tab:
   - **Profile quality:** `Medium` or `High`
-  - **Profile type:** `Single curve + matrix` instead of default `XYZ LUT + matrix`
-    > `XYZ LUT` profiles work best in fully color-managed applications (Photoshop, Lightroom, Capture One). On low-gamut panels (50–60% sRGB), they may produce color artifacts in browsers, games, and the Windows UI. A simple matrix profile (`Single curve + matrix`) offers broader compatibility, minimal file size, and smoother gradients.
+  - **Profile type:**
+    - `XYZ LUT + matrix` default
+    - `Curves + matrix` better compatibility
+    - `Single curve + matrix` special case when other types don't provide good gray tones
   - **Testchart:** `Auto-optimized`
   - **Amount of patches:** use default values set automatically for selected `Profile type`
 
