@@ -1,4 +1,4 @@
-<!-- PAGE_STATUS: DRAFT -->
+<!-- PAGE_STATUS: OK -->
 
 # Samsung LC32HG70QQIXCI   
 
@@ -77,7 +77,7 @@ Official product page: <https://www.samsung.com/ru/monitors/gaming/qled-gaming-m
 ## OSD settings  
 
 > [!NOTE]  
-> Display settings are reset to defaults before any adjustments
+> Display settings are reset to their defaults before any adjustments
   
 - Input: `DisplayPort`  
 - Refresh rate: `120 Hz`  
