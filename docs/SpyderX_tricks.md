@@ -32,7 +32,7 @@ SpyderX supports 4 built-in spectral measurement modes:
 | GB LED                                   | Green/Blue LED (GB-r LED), wide-gamut LCD displays.                                                                                                                                                                        |
 
 > [!IMPORTANT]
-> TThese are built-in instrument measurement modes, not interchangeable spectral corrections (CCMX).  
+> These are built-in instrument measurement modes, not interchangeable spectral corrections (CCMX).  
 > **SpyderX does not have dedicated measurement modes for OLED or Mini-LED displays.**
 
 Sources:
