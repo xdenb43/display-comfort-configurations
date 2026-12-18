@@ -6,11 +6,11 @@ Using DisplayCAL removes these software limitations and provides significantly m
 
 ## Table of contents
 
-- [SpyderX Built-in Display Technology Modes](#spyderx-built-in-display-technology-modes)
-- [SpyderX with Different Display Types](#spyderx-with-different-display-types)
-- [Very Fast Display Calibration Feasibility Test](#very-fast-display-calibration-feasibility-test)
-- [Budget Laptop and Desktop Panels](#budget-laptop-and-desktop-panels)
-  - [Optimal DisplayCAL Settings for Budget Panels](#optimal-displaycal-settings-for-budget-panels)
+- [SpyderX built-in display technology modes](#spyderx-built-in-display-technology-modes)
+- [SpyderX with different display types](#spyderx-with-different-display-types)
+- [Very fast display calibration feasibility test](#very-fast-display-calibration-feasibility-test)
+- [Budget laptop and desktop panels](#budget-laptop-and-desktop-panels)
+  - [Optimal DisplayCAL settings for budget panels](#optimal-displaycal-settings-for-budget-panels)
 
 ## SpyderX built-in display technology modes
 
