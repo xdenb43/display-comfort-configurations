@@ -35,9 +35,9 @@ SpyderX supports 4 built-in spectral measurement modes:
 > These are built-in instrument measurement modes, not interchangeable spectral corrections (CCMX).  
 > **SpyderX does not have dedicated measurement modes for OLED or Mini-LED displays.**
 
-> Sources:
-> - [ArgyllCMS — SpyderX instrument modes](https://www.argyllcms.com/doc/instruments.html)
-> - [Datacolor — SpyderX User Guide](https://www.datacolor.com/spyder/wp-content/uploads/2023/05/SpyderX-User-Guide.pdf)
+> **Sources:**  
+> [1. ArgyllCMS - SpyderX instrument modes](https://www.argyllcms.com/doc/instruments.html)  
+> [2. Datacolor - SpyderX User Guide](https://www.datacolor.com/spyder/wp-content/uploads/2023/05/SpyderX-User-Guide.pdf)
 
 <p align="right">
   <a href="#table-of-contents">⬆ Toc</a>
@@ -62,7 +62,12 @@ SpyderX supports 4 built-in spectral measurement modes:
      - Use DisplayCAL's Visual Whitepoint Editor or an alternative workaround.
      - Be prepared for the white point to remain imperfect without a suitable CCMX/CCSS correction.
 
-> **Key clarification:** The R/G/B bars are a **diagnostic tool**, not a definitive verdict. They indicate **how well the instrument's spectral response matches the display** before calibration and suggest **what can be adjusted** (RGB gain, correction mode, target white point) before concluding that accurate calibration is not possible.
+> **Key clarification:**  
+> The R/G/B bars are a **diagnostic tool**, not a definitive verdict. They indicate **how well the instrument's spectral response matches the display** before calibration and suggest **what can be adjusted** (RGB gain, correction mode, target white point) before concluding that accurate calibration is not possible.
+
+<p align="right">
+  <a href="#table-of-contents">⬆ Toc</a>
+</p>
 
 ### Additionally for laptops   
 
@@ -155,7 +160,7 @@ Iterative procedure:
 4. Repeat the cycle.
 
 > Difficult approach: time-consuming, requires a trained eye (PRO level).  
-> Suitable for general use.
+> Suitable only for general use (office & web).
 
 <p align="right">
   <a href="#table-of-contents">⬆ Toc</a>
