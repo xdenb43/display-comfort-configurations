@@ -6,25 +6,34 @@ Using DisplayCAL removes these software limitations and provides significantly m
 
 ## Table of contents
 
-- [Built-in display technology modes](#built-in-display-technology-modes)
-- [Behavior with different display types](#behavior-with-different-display-types)
-- [Display calibration feasibility test](#display-calibration-feasibility-test)
-- [Budget laptop and desktop panels](#budget-laptop-and-desktop-panels)
+- [Built-in measurement modes](#built-in-measurement-modes)
+- [Quick display calibration feasibility test](#quick-display-calibration-feasibility-test)
+  - [Additionally for laptops](#additionally-for-laptops)
+- [Instrument characteristics across different display types](#instrument-characteristics-across-different-display-types)
+  - [Laptops](#laptops)
+  - [TODO PC monitors](#todo-pc-monitors)
+- [Workarounds for white point correction for unwanted color casts](#workarounds-for-white-point-correction-for-unwanted-color-casts)
+  - [1. Artificially increasing the target white point](#1-artificially-increasing-the-target-white-point)
+  - [2. Using the native white point (`As measured`)](#2-using-the-native-white-point-as-measured)
+  - [3. Visual whitepoint editor](#3-visual-whitepoint-editor)
+  - [4. RGB gain adjustment (desktop monitors)](#4-rgb-gain-adjustment-desktop-monitors)
+  - [5. Color-critical work](#5-color-critical-work)
+  - [6. 10-point grayscale RGB balance adjustment](#6-10-point-grayscale-rgb-balance-adjustment)
 
-## Built-in display technology modes
+## Built-in measurement modes
 
-The SpyderX supports **4 built-in spectral measurement modes**:
+SpyderX supports 4 built-in spectral measurement modes:
 
-| Display technology | Intended backlight type                       |
-| ------------------ | --------------------------------------------- |
-| **General**        | CCFL and older display technologies (default) |
-| **Standard LED**   | White LED (W-LED), standard-gamut LCD         |
-| **Wide Gamut LED** | RGB LED, wide-gamut LCD                       |
-| **GB LED**         | Green/Blue LED (GB-r LED), wide-gamut LCD     |
+| Display Technology (SpyderX / ArgyllCMS) | Intended Backlight Type / Purpose                                                                                                                                                                                          |
+| :--------------------------------------: | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| General                                  | CCFL and other older display technologies; also select this mode if you are **unsure about your monitor's backlight type**.                                                                                                |
+| Standard LED                             | White LED (W-LED), LCD displays with a standard color gamut (sRGB).                                                                                                                                                        |
+| Wide Gamut LED                           | RGB LED / PFS phosphor, wide-gamut LCD displays (Adobe RGB / DCI-P3). In DisplayCAL, this built-in mode is also called **LCD PFS Phosphor WLED, RGB LED** (sometimes shortened to **PFS Phosphor WLED** in the interface). |
+| GB LED                                   | Green/Blue LED (GB-r LED), wide-gamut LCD displays.                                                                                                                                                                        |
 
 > [!IMPORTANT]
-> These are predefined instrument measurement modes, not interchangeable spectral corrections (CCMX).  
-> **SpyderX has no dedicated OLED or Mini-LED mode.**
+> TThese are built-in instrument measurement modes, not interchangeable spectral corrections (CCMX).  
+> **SpyderX does not have dedicated measurement modes for OLED or Mini-LED displays.**
 
 Sources:
 - [ArgyllCMS — SpyderX instrument modes](https://www.argyllcms.com/doc/instruments.html)
@@ -34,53 +43,152 @@ Sources:
   <a href="#table-of-contents">⬆ Toc</a>
 </p>
 
-## Behavior with different display types
+## Quick display calibration feasibility test
 
-| **Display / panel type**                                                                                            | **Spectral characteristics**                                                                           | **SpyderX measurement bias (without CCMX)**                                                                                       | **Workaround without a reference instrument**                                                                                                       |
-| ------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Conventional 95–100% sRGB IPS** (MateBook, mid-range office Dell/HP displays)                                     | Standard blue LED with yellow YAG phosphor. Closely matches the SpyderX factory calibration.           | **Accurate readings** (minimal deviation; neutral white point).                                                                   | Calibrate using the standard **LCD White LED** correction at **6500K**.                                                                             |
-| **Budget laptop displays with 45% NTSC / 50–65% sRGB** (BOE, AUO, Innolux panels in office laptops)                 | Low-cost LEDs with a shifted red spectral peak and a pronounced factory blue-green imbalance (7200K+). | **Red/magenta bias**, particularly visible in grayscale gradients.                                                                | Set **Whitepoint → As measured** or adjust the white point using the **Visual whitepoint editor**.                                                  |
-| **Budget desktop VA and entry-level 24–27" IPS displays** (Dahua, budget AOC/Acer/Samsung models with 90–105% sRGB) | Restricted red and blue spectral output with a broad peak in the green-yellow region.                  | **Yellow-green bias** (a muddy tint in white).                                                                                    | Adjust the white point using the **Visual whitepoint editor** or manually tune the monitor's RGB controls by eye.                                   |
-| **Wide-gamut displays (100%+ sRGB, 90%+ DCI-P3, QLED, Nano IPS, MacBook)**                                          | Narrow spectral peaks from PFS/KSF phosphors or quantum dots.                                          | In *Standard LED* mode — **strong green/yellow bias**; in *Wide LED* mode — **unstable readings**, often with a magenta/red bias. | Look for a matching `.ccmx` correction in the DisplayCAL online database, or avoid using SpyderX with these displays without a suitable correction. |
+1. **Visually inspect the display (without a measuring instrument).**
+   - If the white background looks **neutral or slightly cool** (bluish), but **not strongly cyan**, this is a good sign. However, it is not a guarantee: visual white-point assessment is reliable for no more than 10–15 seconds because it is subjective and cannot replace instrument measurements.
+
+2. **Check the RGB bars in DisplayCAL's interactive window with the white point set to `As measured`:**
+   - If the **red bar (R) is noticeably lower** than the green and blue bars (by more than 10–15%), this is a **typical indication** that calibration is likely to **shift the white point toward red/magenta**.
+   - If the **green bar (G) or the combined red-and-green (yellow) level is noticeably lower** than the others, while the display **does not look purple**, a shift toward **green/yellow** is likely.
+
+3. **What to do with these results**
+   - **If OSD controls are available (desktop monitor):**  
+     first, **try balancing the bars using RGB Gain controls** (reduce the channels that are too high rather than boosting the channels that are too low). If the bars become centered after adjustment, calibration is more likely to proceed without introducing an unwanted color cast.
+   - **If OSD controls are unavailable (laptop), or balancing the bars does not help:**  
+     treat the RGB imbalance as a warning that SpyderX's built-in spectral correction **may not be suitable** for your display.  
+     In this case:
+     - Try an alternative correction mode (e.g. PFS Phosphor / Wide LED instead of Standard LED).
+     - Use DisplayCAL's Visual Whitepoint Editor or an alternative workaround.
+     - Be prepared for the white point to remain imperfect without a suitable CCMX/CCSS correction.
+
+> **Key clarification:** The R/G/B bars are a **diagnostic tool**, not a definitive verdict. They indicate **how well the instrument's spectral response matches the display** before calibration and suggest **what can be adjusted** (RGB Gain, correction mode, target white point) before concluding that accurate calibration is not possible.
+
+### Additionally for laptops   
+
+- If RGB Gain controls are unavailable and the bars in DisplayCAL show a noticeable imbalance in one or more channels (significantly higher or lower than the others), while the screen does not look obviously tinted (strong green or magenta cast), **do not use 6500K as the target white point** - this carries a high risk of introducing an unwanted color cast.  
+
+- Instead, set **Whitepoint** to `As measured`. SpyderX will adjust the gamma curve without attempting to alter the white balance, preserving the display's factory white point. </div>
 
 <p align="right">
   <a href="#table-of-contents">⬆ Toc</a>
 </p>
 
-## Display calibration feasibility test
+## Instrument characteristics across different display types
 
-1. **Visual inspection** (no instrument):  
-    - White should look **neutral** or **slightly cool (bluish)**, but never strongly cyan.  
-2. Check the **RGB bars** in DisplayCAL `Interactive Display Adjustment` window:  
-    - **Red (R) is 15–30%** below green and blue: **SpyderX will likely introduce a red/magenta cast**.  
-    - **Green (G) or red + green (yellow) are significantly below** the others, while the display does not look purple: **SpyderX will likely introduce a green/yellow cast**.  
+### Laptops
 
-> [!CAUTION]  
-> If any laptop or desktop display without hardware RGB controls shows an RGB channel deviation exceeding **10–15%** in DisplayCAL, 
-> while the screen does not look visibly tinted, **never calibrate SpyderX to a 6500K white point**.
-> Set `Whitepoint` to `As measured` instead: SpyderX will calibrate gamma and contrast without introducing an unwanted white-point shift.
+| **Display / Panel Type**                                                         | **Characteristics / Spectrum**                                                                                                                             | **SpyderX Color Shift**<br>**(without CCMX)**                                                                                                                                                                                                                                                 | **What to Do / Workarounds Without a Second Instrument**                                                                                                                                                                                                                                                                                                                                                             |
+| -------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Good-quality laptops with 90–100% sRGB IPS displays**<br>                      | Conventional WLED (blue LED + yellow YAG phosphor).<br><br>Mid-range and high-end models may use PFS phosphor with a limited sRGB gamut.                   | In most cases, **no significant shift**, although **individual deviations are possible**.                                                                                                                                                                                                     | 1. Use **Standard LED / LCD White LED** mode with a **6500K\*** target white point.<br><br>2. If the white consistently looks greenish, compare it with **Wide LED / PFS Phosphor** mode.<br><br>3. If the white still looks unsatisfactory, use the Visual Whitepoint Editor or an alternative workaround.<br><br>\* Set the white point to **As measured** to preserve the display's native (factory) white point. |
+| **Budget laptops with 50–65% sRGB / 45% NTSC displays**<br>*(BOE, AUO, Innolux)* | Most commonly, conventional WLED (blue LED + yellow YAG phosphor).<br><br>However, PFS phosphor with a limited sRGB gamut is becoming increasingly common. | May shift toward **green/yellow** (a muddy, swamp-like tint) or **pink/magenta**.<br><br>With PFS backlighting, the **Standard LED** mode may produce a **persistent green tint**.                                                                                                            |                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| **Wide-gamut laptops (PFS / QD / OLED)**                                         | Sharp spectral peaks, 90%+ DCI-P3; PFS displays may also offer 100% sRGB.                                                                                  | • **PFS phosphor:** A **green tint** may occur in **Wide LED / PFS Phosphor** mode; **Standard LED** may produce a pronounced **green/yellow tint**.<br><br>• **QD-LED / Quantum Dots:** Often produces a **green tint** after calibration.<br><br>• **OLED and Mini-LED are not supported.** | 1. For **PFS**, use **Wide LED / PFS Phosphor**. For **QD-LED**, there is no built-in correction; Wide LED may produce a **purple/pink tint**.<br><br>2. If the white still looks unsatisfactory, use the Visual Whitepoint Editor or an alternative workaround.<br><br>3. Look for a suitable **CCMX/CCSS** in the DisplayCAL database.<br><br>4. If none of these solutions help, use a different instrument.      |
+
 
 <p align="right">
   <a href="#table-of-contents">⬆ Toc</a>
 </p>
 
-## Budget laptop and desktop panels  
+### TODO PC monitors
 
-The more demanding settings typically used for high-end monitors (6500K target white point, 3D LUT / XYZ LUT, and slow calibration) can actually **produce worse results on budget panels**. They may distort the white balance and introduce visible banding in grayscale gradients.
+<p align="right">
+  <a href="#table-of-contents">⬆ Toc</a>
+</p>
 
-**Optimal DisplayCAL settings for budget panels: <sup>[other DisplayCAL params](DisplayCAL_tips.md)</sup>**  
-- **Display & instrument** tab:  
-  - **Mode:** `LCD White LED`  
-- **Calibration** tab:  
-  - **Interactive display adjustment:** `disabled`. 
-  - **Whitepoint:** `As measured`
-  - **White level:** `As measured`
-    > Try to use comfort brightness value, usually 40-60%, but some budget panels are stable only in 60+% brightness range
-  - **Tone curve:** `Gamma 2.2`, `Relative` or `sRGB`.
-     > On displays with ~800:1 contrast, **Absolute** gamma can crush dark gray tones into black, losing shadow detail. **Relative** gamma (L's default for Gamma 2.2) gently lifts near-black levels (0–10% gray), preserving shadow detail on budget panels.
-  - **Calibration speed:** `Medium`
-    > On 6-bit + FRC panels, High or Very High calibration speed may pick up temporal dithering noise, producing jagged GPU calibration curves and visible banding in skies and shadows. Medium offers the best balance, with measurements taking approximately 3–4 minutes.
- 
+## Workarounds for white point correction for unwanted color casts
+
+Some displays develop unwanted color casts when SpyderX is used to calibrate the white point to specific coordinates (e.g. 6500K), as described above.
+
+The following workarounds may help correct the white point.
+
+### 1. Artificially increasing the target white point  
+If, after calibration to 6500K (D65), the white consistently develops a green tint, and RGB Gain controls are unavailable (laptop) or adjusting them has not helped, you can try **increasing the target white point** artificially to the 7000K–8000K range, in increments of 100–300K above 6500K. This visually masks the green tint by artificially making the white point cooler.
+   
+Recommended sequence:
+- 6500K
+- 6800K
+- 7000K
+- 7300K
+- 7500K and above
+  
+> Simple approach: takes time to find a satisfactory value through repeated calibration cycles.  
+> Suitable only for general use (office & web).
+
+<p align="right">
+  <a href="#table-of-contents">⬆ Toc</a>
+</p>
+
+### 2. Using the native white point (`As measured`)
+If, after calibration to 6500K (D65), the white consistently develops unwanted color casts, you can set the white point to `As measured`, preserving the native white point set by the manufacturer. This works if the laptop's native white point looks visually neutral and does not have unwanted color casts (magenta, green, red, or muddy green).
+
+> Simple approach: quick and easy.  
+> Suitable only for general use (office & web).
+
+<p align="right">
+  <a href="#table-of-contents">⬆ Toc</a>
+</p>
+
+### 3. Visual whitepoint editor
+Case when no OSD controls available (laptops) or OSD adjustments are insufficient.  
+*Software-level correction (VCGT)* — works in any display mode and on any display, but depends on the OS loading the calibration LUT.
+
+Set the white point visually using the **Visual whitepoint editor**, and measure its value BEFORE calibration (or after resetting all calibration results). Then calibrate using the `As measured` white point.
+
+> [!WARNING]
+> Human eyes adapt very quickly. You have only 5–7 seconds to judge the white point. After that, you need to shift your gaze to the surrounding environment, move your eyes back and forth for 20–30 seconds, and then assess the white again within another 5–7 seconds. This applies even if you have a calibrated reference display nearby.
+
+> Difficult approach: GURU-level skill, time-consuming, extremely precise.  
+> Suitable for any purpose.
+
+<p align="right">
+  <a href="#table-of-contents">⬆ Toc</a>
+</p>
+
+### 4. RGB gain adjustment (desktop monitors)
+*Hardware-level correction* — remains active outside the OS, reduces the load on VCGT and the risk of banding.
+
+Iterative procedure:  
+1. First, calibrate using the `As measured` white point.
+2. Then, use the **OSD RGB control to reduce the unwanted color cast**, relying on your visual perception of white.
+3. Recalibrate using `As measured`.
+4. Repeat the cycle.
+
+> Difficult approach: time-consuming, requires a trained eye (PRO level).  
+> Suitable for general use.
+
+<p align="right">
+  <a href="#table-of-contents">⬆ Toc</a>
+</p>
+
+### 5. Color-critical work
+
+**First, adjust the OSD** (remove most of the color cast at the hardware level),  
+**then use the Visual whitepoint editor** to fine-tune the target white point.
+
+> Difficult approach: GURU-level skill, time-consuming, extremely precise.  
+> Suitable for any purpose.
+
+<p align="right">
+  <a href="#table-of-contents">⬆ Toc</a>
+</p>
+
+### 6. 10-point grayscale RGB balance adjustment
+HCFR → DisplayCAL `As measured`
+
+Iterative procedure:
+
+1. Set the white point using **HCFR 2019**.
+2. Run DisplayCAL calibration using the `As measured` white point.
+3. Visually check the white after calibration.
+4. Repeat the cycle if necessary.
+
+HCFR (especially the 2019 version) uses its own, more targeted white-point adjustment mechanism, which is often more convenient for manually adjusting RGB Gain. DisplayCAL's interactive adjustment (*Interactive Display Adjustment*) primarily focuses on 100% IRE (a full white field), whereas HCFR allows you to view and control white balance across the entire grayscale range (10-point calibration). This can produce a more uniform result with fewer unwanted color casts in the shadows.
+
+For HCFR to display correct target values, you need to select the correct backlight type (e.g. **White LED** for an sRGB monitor).
+
+> Difficult approach: accessible skill level, time-consuming, reasonably accurate.  
+> Suitable for general use and potentially any purpose.
+
 <p align="right">
   <a href="#table-of-contents">⬆ Toc</a>
 </p>
