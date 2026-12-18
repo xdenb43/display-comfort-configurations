@@ -56,7 +56,7 @@ Sources:
     - **Red (R) is 15–30%** below green and blue: **SpyderX will likely introduce a red/magenta cast**.  
     - **Green (G) or red + green (yellow) are significantly below** the others, while the display does not look purple: **SpyderX will likely introduce a green/yellow cast**.  
 
-> [!TIP]  
+> [!CAUTION]  
 > If any display without hardware RGB controls (laptop/desktop) shows an RGB channel deviation exceeding **10–15%** in DisplayCAL, 
 > while the screen does not look visibly tinted, **never calibrate SpyderX to a 6500K white point**.
 > Set `Whitepoint` to `As measured` instead: SpyderX will calibrate gamma and contrast without introducing an unwanted white-point shift.
@@ -84,7 +84,7 @@ The more demanding settings typically used for high-end monitors (6500K target w
   - **White level:** `As measured`
     > Try to use comfort brightness value, usually 40-60% but some budget panels are stable only in 60+% brightness range
   - **Tone curve:** `Gamma 2.2`, `Relative` or `sRGB`.
-     > On displays with ~800:1 contrast, **Absolute** gamma can crush dark gray tones into black, losing shadow detail. **Relative** gamma (DisplayCAL's default for Gamma 2.2) gently lifts near-black levels (0–10% gray), preserving shadow detail on budget panels.
+     > On displays with ~800:1 contrast, **Absolute** gamma can crush dark gray tones into black, losing shadow detail. **Relative** gamma (L's default for Gamma 2.2) gently lifts near-black levels (0–10% gray), preserving shadow detail on budget panels.
   - **Calibration speed:** `Medium`
     > On 6-bit + FRC panels, High or Very High calibration speed may pick up temporal dithering noise, producing jagged GPU calibration curves and visible banding in skies and shadows. Medium offers the best balance, with measurements taking approximately 3–4 minutes.
 - **Profiling** tab:
@@ -94,7 +94,7 @@ The more demanding settings typically used for high-end monitors (6500K target w
   - **Testchart:** `Auto-optimized`
   - **Amount of patches:** use default values set automatically for selected `Profile type`
 
-See also other [DisplayCal tips](DisplayCAL_tips.md).
+See also other [DisplayCAL tips](DisplayCAL_tips.md).
  
 <p align="right">
   <a href="#table-of-contents">⬆ Toc</a>
