@@ -144,7 +144,7 @@ Set the white point visually using the **Visual whitepoint editor**, and measure
 > Human eyes adapt very quickly. You have only 5–7 seconds to judge the white point. After that, you need to shift your gaze to the surrounding environment, move your eyes back and forth for 20–30 seconds, and then assess the white again within another 5–7 seconds. This applies even if you have a calibrated reference display nearby.
 
 > Difficult approach: GURU-level skill, time-consuming, extremely precise.  
-> Suitable for any purpose.
+> Suitable for general use (office & web) and potentially for color-critical work.
 
 <p align="right">
   <a href="#table-of-contents">⬆ Toc</a>
@@ -172,7 +172,7 @@ Iterative procedure:
 **then use the Visual whitepoint editor** to fine-tune the target white point.
 
 > Difficult approach: GURU-level skill, time-consuming, extremely precise.  
-> Suitable for any purpose.
+> Suitable for general use (office & web) and for color-critical work.
 
 <p align="right">
   <a href="#table-of-contents">⬆ Toc</a>
@@ -193,7 +193,7 @@ HCFR (especially the 2019 version) uses its own, more targeted white-point adjus
 For HCFR to display correct target values, you need to select the correct backlight type (e.g. **White LED** for an sRGB monitor).
 
 > Difficult approach: accessible skill level, time-consuming, reasonably accurate.  
-> Suitable for general use and potentially any purpose.
+> Suitable for general use (office & web) and potentially for color-critical work.
 
 <p align="right">
   <a href="#table-of-contents">⬆ Toc</a>
