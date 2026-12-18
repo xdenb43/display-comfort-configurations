@@ -31,13 +31,13 @@ SpyderX supports 4 built-in spectral measurement modes:
 | Wide Gamut LED                           | RGB LED / PFS phosphor, wide-gamut LCD displays (Adobe RGB / DCI-P3). In DisplayCAL, this built-in mode is also called **LCD PFS Phosphor WLED, RGB LED** (sometimes shortened to **PFS Phosphor WLED** in the interface). |
 | GB LED                                   | Green/Blue LED (GB-r LED), wide-gamut LCD displays.                                                                                                                                                                        |
 
-> [!IMPORTANT]
+> [!WARNING]
 > These are built-in instrument measurement modes, not interchangeable spectral corrections (CCMX).  
 > **SpyderX does not have dedicated measurement modes for OLED or Mini-LED displays.**
 
-Sources:
-- [ArgyllCMS — SpyderX instrument modes](https://www.argyllcms.com/doc/instruments.html)
-- [Datacolor — SpyderX User Guide](https://www.datacolor.com/spyder/wp-content/uploads/2023/05/SpyderX-User-Guide.pdf)
+> Sources:
+> - [ArgyllCMS — SpyderX instrument modes](https://www.argyllcms.com/doc/instruments.html)
+> - [Datacolor — SpyderX User Guide](https://www.datacolor.com/spyder/wp-content/uploads/2023/05/SpyderX-User-Guide.pdf)
 
 <p align="right">
   <a href="#table-of-contents">⬆ Toc</a>
