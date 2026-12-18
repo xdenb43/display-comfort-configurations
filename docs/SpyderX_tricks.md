@@ -12,7 +12,7 @@ Using DisplayCAL removes these software limitations and provides significantly m
 - [Instrument characteristics across different display types](#instrument-characteristics-across-different-display-types)
   - [Laptops](#laptops)
   - [TODO PC monitors](#todo-pc-monitors)
-- [Workarounds for white point correction for unwanted color casts](#workarounds-for-white-point-correction-for-unwanted-color-casts)
+- [Workarounds for correcting unwanted white point color casts](#workarounds-for-correcting-unwanted-white-point-color-casts)
   - [1. Artificially increasing the target white point](#1-artificially-increasing-the-target-white-point)
   - [2. Using the native white point (`As measured`)](#2-using-the-native-white-point-as-measured)
   - [3. Visual whitepoint editor](#3-visual-whitepoint-editor)
@@ -101,7 +101,7 @@ SpyderX supports 4 built-in spectral measurement modes:
   <a href="#table-of-contents">⬆ Toc</a>
 </p>
 
-## Workarounds for white point correction for unwanted color casts
+## Workarounds for correcting unwanted white point color casts
 
 Some displays develop unwanted color casts when SpyderX is used to calibrate the white point to specific coordinates (e.g. 6500K), as described above.
 
