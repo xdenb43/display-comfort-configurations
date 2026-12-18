@@ -68,12 +68,9 @@ Sources:
 
 The more demanding settings typically used for high-end monitors (6500K target white point, 3D LUT / XYZ LUT, and slow calibration) can actually **produce worse results on budget panels**. They may distort the white balance and introduce visible banding in grayscale gradients.
 
-**Optimal DisplayCAL settings for budget panels:**  
+**Optimal DisplayCAL settings for budget panels: <sup>[other DisplayCAL params](DisplayCAL_tips.md)</sup>**  
 - **Display & instrument** tab:  
   - **Mode:** `LCD White LED`  
-  - **Correction:** `None` if no accurate .ccmx  
-  - **White level drift compensation:** `disabled`  
-  - **Black level drift compensation:** `disabled`  
 - **Calibration** tab:  
   - **Interactive display adjustment:** `disabled`. 
   - **Whitepoint:** `As measured`
@@ -83,16 +80,6 @@ The more demanding settings typically used for high-end monitors (6500K target w
      > On displays with ~800:1 contrast, **Absolute** gamma can crush dark gray tones into black, losing shadow detail. **Relative** gamma (L's default for Gamma 2.2) gently lifts near-black levels (0–10% gray), preserving shadow detail on budget panels.
   - **Calibration speed:** `Medium`
     > On 6-bit + FRC panels, High or Very High calibration speed may pick up temporal dithering noise, producing jagged GPU calibration curves and visible banding in skies and shadows. Medium offers the best balance, with measurements taking approximately 3–4 minutes.
-- **Profiling** tab:
-  - **Profile quality:** `Medium` or `High`
-  - **Profile type:**
-    - `XYZ LUT + matrix` default
-    - `Curves + matrix` better compatibility
-    - `Single curve + matrix` special case when other types don't provide good gray tones
-  - **Testchart:** `Auto-optimized`
-  - **Amount of patches:** use default values set automatically for selected `Profile type`
-
-See also other [DisplayCAL tips](DisplayCAL_tips.md).
  
 <p align="right">
   <a href="#table-of-contents">⬆ Toc</a>
