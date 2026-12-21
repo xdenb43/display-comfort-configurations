@@ -4,6 +4,10 @@ SpyderX Pro and SpyderX Elite are **hardware-identical**; their functionality is
 
 Using DisplayCAL removes these software limitations and provides significantly more calibration options.
 
+> [!NOTE]
+> SpyderX-specific recommendations below apply primarily to the SpyderX family.
+> Other Datacolor Spyder models may differ in supported display types, measurement modes, and correction handling.
+
 ## Table of contents
 
 - [Built-in measurement modes](#built-in-measurement-modes)
