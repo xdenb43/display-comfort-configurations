@@ -45,10 +45,10 @@ Other target color spaces can also be used:
   
 - **AMD**: native driver functionality
 
-  *Display* -> *Custom Color*:  
-     - Custom Color: `enabled`
-     - Color Temperature Control: `disabled`
-     - If necessary, switch Color Temperature Control to `enabled` and then back to `disabled` to activate sRGB emulation.  
+  `Display` -> `Custom Color`:  
+     - `Custom Color`: `enabled`
+     - `Color Temperature Control`: `disabled`
+     - If necessary, switch `Color Temperature Control` to `enabled` and then back to `disabled` to activate sRGB emulation.  
           <br>
    > **Note:** AMD's sRGB emulation relies on the monitor's EDID data. Incorrect or incomplete EDID information may prevent accurate gamut clamping. The resulting white point and grayscale balance may also require adjustment.
 
@@ -60,16 +60,17 @@ Other target color spaces can also be used:
 
 - **Windows**: [Windows ACM (Auto Colour Management)](https://www.youtube.com/watch?v=QD_l0xmvMEU)
 
-  *System* -> *Display* -> *Color management* -> *Automatically manage color for apps*: `enabled`
+  `System` -> `Display` -> `Color management` -> `Automatically manage color for apps`: `enabled`
 
-  ACM provides system-level color management for supported displays and applications. SDR applications that do not explicitly target a wider color space are generally mapped to sRGB, including applications that do not implement their own color management.
+  ACM provides system-level color management for supported displays and applications. SDR applications that do not explicitly target a wider color space are generally mapped to sRGB, including applications that do not implement their own color management.  
   > **Note:** ACM availability depends on Windows version, GPU and driver support. Its behavior also differs from traditional ICC-based color management. Some legacy ICC compatibility configurations can affect how gamut mapping is applied to particular content paths.  
 
 - **Linux KDE Plasma Wayland**: [sRGB color intencity](https://discuss.kde.org/t/working-color-correction-in-plasma-wayland/28969)
 
-  *Settings* -> *Display* -> *sRGB color intensity*:
+  `Settings` -> `Display` -> `sRGB color intensity`:
   - `0%`: no gamut expansion; sRGB content is mapped using Rec.709 primaries.
-  - `100%`: maximum gamut expansion towards the display's native primaries.
+  - `100%`: maximum gamut expansion towards the display's native primaries.  
+    <br>
   > **Note:** This setting controls how sRGB-assumed content is mapped towards the display's native gamut. It is not a conventional sRGB emulation toggle: higher values make sRGB content more saturated.
 
 <p align="right">
